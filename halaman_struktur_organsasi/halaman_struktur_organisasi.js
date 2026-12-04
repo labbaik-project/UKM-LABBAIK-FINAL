@@ -10,9 +10,9 @@ const SITE = {
   nav: [
     { label: "Halaman Utama", href: "halaman_utama.html" },
     { label: "Struktur Organisasi", href: "halaman_struktur_organisasi.html" },
-    { label: "Keuangan", href: "halaman_keuangan.html" },
+    { label: "Keuangan", href: "halaman_infaq.html" },
     { label: "Kompetisi", href: "halaman_kompetisi.html" },
-    { label: "Galeri", href: "halaman_galeri.html" },
+    { label: "Galeri", href: "halaman_galeri(1).html" },
     { label: "Aspirasi", href: "halaman_aspirasi.html" },
   ],
 
