@@ -12,7 +12,7 @@ const SITE = {
     { label: "Struktur Organisasi", href: "halaman_struktur_organisasi.html" },
     { label: "Keuangan", href: "halaman_keuangan.html" },
     { label: "Kompetisi", href: "halaman_kompetisi.html" },
-    { label: "Galeri", href: "halaman_galeri.html" },
+    { label: "Galeri", href: "halaman_galeri(1).html" },
     { label: "Aspirasi", href: "halaman_aspirasi.html" },
   ],
 
