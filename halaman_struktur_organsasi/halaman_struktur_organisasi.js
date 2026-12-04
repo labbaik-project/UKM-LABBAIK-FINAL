@@ -8,7 +8,7 @@ const SITE = {
   },
 
   nav: [
-    { label: "Halaman Utama", href: "halaman_utama.html" },
+    { label: "Halaman Utama", href: "index.html" },
     { label: "Struktur Organisasi", href: "halaman_struktur_organisasi.html" },
     { label: "Keuangan", href: "halaman_infaq.html" },
     { label: "Kompetisi", href: "halaman_kompetisi.html" },
@@ -138,32 +138,9 @@ const PAGE = {
     title: "Struktur Organisasi",
     subtitle: "Kenali pengurus dan struktur organisasi UKM Labbaik periode aktif.",
   },
-  singleOpen: false,  // true = membuka satu divisi otomatis menutup yang lain
+  singleOpen: false,
 };
-
-// ---------------------------------------------------------
-// FOTO ANGGOTA (kamu yang menambahkan sendiri)
-// Taruh semua foto di folder  assets/members/  dengan nama:
-//     <id-divisi>-<nomor>.jpg
-// Nomor = urutan anggota di divisinya (1 = anggota pertama di daftar).
-// Contoh: bph-1.jpg (Ketua Umum), bph-2.jpg, psdm-1.jpg, minat-bakat-3.jpg
-// Daftar lengkap nama file ada di file daftar-foto.txt.
-//
-// Kalau fotomu berformat png, ubah PHOTO_EXT jadi "png".
-// Kalau ada satu foto yang namanya beda, tambahkan field photo di baris anggota itu:
-//     { ..., photo: "assets/members/nama-lain.png" }
-// Kalau photo diisi "" atau file-nya belum ada, otomatis tampil siluet abu-abu.
-// ---------------------------------------------------------
 const PHOTO_EXT = "jpg";
-
-// ---------------------------------------------------------
-// DATA ANGGOTA — TAMBAH / UBAH DATA DI SINI
-// Satu divisi = satu blok { id, title, members: [...] }.
-// Satu anggota = satu baris:
-//   { role, name, batch (angkatan), major (prodi), born (tanggal lahir), motto }
-// Isi "-" kalau datanya kosong. Untuk menambah anggota: salin satu baris,
-// tempel di dalam `members` divisi yang sesuai, lalu ubah isinya.
-// ---------------------------------------------------------
 const DIVISIONS = [
   {
     id: "bph",
