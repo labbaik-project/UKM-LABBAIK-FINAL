@@ -1,0 +1,453 @@
+<!DOCTYPE html>                                                             <!-- menandakan bahwa file ini adalah dokumen HTML5 -->
+<html lang="id">                                                            <!-- pembuka dokumen, lang="id" artinya bahasa halaman adalah Indonesia -->
+<head>                                                                      <!-- bagian kepala: info halaman yang tidak tampil langsung di layar -->
+    <meta charset="UTF-8">                                                  <!-- memakai UTF-8 agar huruf dan simbol (misal ©, ♥) tampil benar -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">  <!-- membuat halaman menyesuaikan lebar layar HP dan tablet (responsive) -->
+    <meta name="description" content="Kompetisi UKM LABBAIK Politeknik Negeri Jember: informasi lomba, jadwal, dan pendaftaran.">  <!-- deskripsi singkat yang dibaca mesin pencari seperti Google -->
+    <title>Kompetisi - UKM LABBAIK</title>                                  <!-- tulisan yang tampil di tab browser -->
+
+    <!-- ============================================================
+         PEMANGGILAN FONT (dari Google Fonts, butuh internet)
+         Rakkas dipakai untuk judul, Inter dipakai untuk teks biasa (sama seperti Halaman Utama).
+         ============================================================ -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">             <!-- mempercepat koneksi ke server Google Fonts -->
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>    <!-- mempercepat pengunduhan file font -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Rakkas&display=swap" rel="stylesheet">  <!-- mengunduh font Inter (4 ketebalan) dan Rakkas -->
+
+    <!-- ============================================================
+         PEMANGGILAN CSS
+         kompetisi.css = semua gaya halaman ini.
+         ============================================================ -->
+    <link rel="stylesheet" href="kompetisi.css">                            <!-- menghubungkan halaman ini dengan file CSS (semua gaya halaman ada di sini) -->
+
+    <link rel="icon" href="images/logo-labbaik.png" type="image/png">       <!-- ikon kecil di tab browser, memakai logo UKM -->
+</head>                                                                     <!-- akhir bagian kepala -->
+<body>                                                                      <!-- bagian isi: semua yang tampil di layar -->
+
+    <!-- ============================================================
+    <!-- ============================================================
+         BAGIAN 1: HEADER / NAVIGASI
+         Header menempel di atas layar (sticky) saat halaman di-scroll.
+         Untuk mengganti logo, ubah alamat gambar pada src.
+         ============================================================ -->
+    <header class="site-header" id="top">                                   <!-- wadah header, id="top" menandai posisi paling atas halaman -->
+        <div class="header-inner">                                          <!-- pembungkus isi header agar logo dan menu sejajar -->
+            <a class="brand" href="index.html" aria-label="UKM LABBAIK - Halaman Utama">  <!-- link logo, jika diklik kembali ke Halaman Utama (index.html) -->
+                <img class="brand-logo" src="images/logo-labbaik.png" alt="Logo UKM LABBAIK">  <!-- gambar logo UKM, alt dibaca pembaca layar -->
+                <span class="brand-text">                                   <!-- pembungkus dua baris tulisan di samping logo -->
+                    <strong>UKM LABBAIK</strong>                            <!-- nama organisasi, ditebalkan -->
+                    <small>Unit Kegiatan Mahasiswa</small>                  <!-- keterangan kecil di bawah nama -->
+                </span>                                                     <!-- akhir pembungkus tulisan -->
+            </a>                                                            <!-- akhir link logo -->
+
+            <button class="nav-toggle" id="nav-toggle" type="button" aria-label="Buka menu" aria-expanded="false" aria-controls="main-nav">  <!-- tombol garis tiga (hamburger), hanya tampil di HP dan tablet -->
+                <span></span>                                               <!-- garis pertama tombol -->
+                <span></span>                                               <!-- garis kedua tombol -->
+                <span></span>                                               <!-- garis ketiga tombol -->
+            </button>                                                       <!-- akhir tombol menu -->
+
+            <nav class="main-nav" id="main-nav" aria-label="Navigasi utama">  <!-- wadah menu berbentuk kapsul -->
+                <!-- Halaman yang sedang dibuka diberi class "active" (tombol kuning). Di halaman ini yang aktif adalah Kompetisi. -->
+                <a class="nav-link" href="index.html">Halaman Utama</a>     <!-- menuju Halaman Utama (index.html) -->
+                <a class="nav-link" href="struktur_organisasi.html">Struktur Organisasi</a>  <!-- menuju file struktur-organisasi.html -->
+                <a class="nav-link" href="halaman_keuangan.html">Keuangan</a>       <!-- menuju file keuangan.html -->
+                <a class="nav-link active" href="halaman_kompetisi.html" aria-current="page">Kompetisi</a>  <!-- menu halaman ini, sedang aktif (tombol kuning) -->
+                <a class="nav-link" href="halaman_galeri.html">Galeri</a>           <!-- menuju file galeri.html -->
+                <a class="nav-link" href="halaman_aspirasi.html">Aspirasi</a>       <!-- menuju file aspirasi.html -->
+            </nav>                                                          <!-- akhir menu -->
+        </div>                                                              <!-- akhir pembungkus isi header -->
+    </header>                                                               <!-- akhir header -->
+
+    <main>                                                                  <!-- isi utama halaman (di antara header dan footer) -->
+
+        <!-- ============================================================
+             BAGIAN 2: GAMBAR POSTER (VEKTOR)
+             Poster digambar dengan SVG supaya tetap tajam di layar besar maupun kecil.
+             Untuk memakai poster asli: hapus blok ini, taruh file gambar di folder images,
+             lalu ganti dua tag <svg class="poster-gambar"> di bawah dengan <img src="images/poster.png" alt="Poster">.
+             ============================================================ -->
+            <svg class="poster-simbol" aria-hidden="true" focusable="false">  <!-- svg tersembunyi: tempat menyimpan gambar poster supaya bisa dipakai dua kali -->
+            <symbol id="poster-labbaik" viewBox="0 0 420 532">              <!-- simbol poster, ukuran dasar 420 x 532 -->
+            <defs>                                                          <!-- bagian definisi: gradasi, pola, dan efek cahaya -->
+            <linearGradient id="pg-latar" x1="0" y1="0" x2="0" y2="1">      <!-- gradasi biru dari atas ke bawah -->
+            <stop offset="0" stop-color="#0A2A6E"/>                         <!-- warna atas: biru tua -->
+            <stop offset="0.5" stop-color="#0F4DA8"/>                       <!-- warna tengah: biru terang -->
+            <stop offset="1" stop-color="#0B3C8C"/>                         <!-- warna bawah: biru sedang -->
+            </linearGradient>                                               <!-- akhir gradasi -->
+            <pattern id="pg-pola" width="12" height="12" patternUnits="userSpaceOnUse">  <!-- pola bintang kecil ala ornamen islami -->
+            <path d="M6 0 12 6 6 12 0 6Z M6 3 9 6 6 9 3 6Z" fill="none" stroke="#FFFFFF" stroke-opacity="0.55" stroke-width="0.8"/>  <!-- dua belah ketupat bersusun sebagai pola -->
+            </pattern>                                                      <!-- akhir pola -->
+            <filter id="pg-cahaya" x="-20%" y="-20%" width="140%" height="140%">  <!-- efek cahaya putih di sekitar judul -->
+            <feGaussianBlur in="SourceGraphic" stdDeviation="2.6" result="kabur"/>  <!-- buat salinan kabur dari tulisan -->
+            <feMerge><feMergeNode in="kabur"/><feMergeNode in="SourceGraphic"/></feMerge>  <!-- gabungkan salinan kabur dengan tulisan asli -->
+            </filter>                                                       <!-- akhir efek cahaya -->
+            <radialGradient id="pg-bintang"><stop offset="0" stop-color="#FFFFFF"/><stop offset="1" stop-color="#FFFFFF" stop-opacity="0"/></radialGradient>  <!-- cahaya bulat untuk kilau bintang -->
+            </defs>                                                         <!-- akhir bagian definisi -->
+            <rect width="420" height="532" rx="30" fill="#E4E8F5"/>         <!-- bingkai luar putih kebiruan -->
+            <rect x="5" y="5" width="410" height="522" rx="26" fill="url(#pg-latar)"/>  <!-- latar biru bergradasi -->
+            <rect x="5" y="400" width="410" height="127" rx="26" fill="url(#pg-pola)" opacity="0.35"/>  <!-- pola ornamen tipis di bagian bawah -->
+            <path d="M5 31Q5 5 31 5H120L5 190Z" fill="url(#pg-pola)" opacity="0.8"/>  <!-- tirai berpola di pojok kiri atas -->
+            <path d="M415 31Q415 5 389 5H300L415 190Z" fill="url(#pg-pola)" opacity="0.8"/>  <!-- tirai berpola di pojok kanan atas -->
+            <path d="M5 190 5 330 5 31Z" fill="url(#pg-pola)" opacity="0.5"/>  <!-- tepi pola di sisi kiri -->
+            <circle cx="138" cy="17" r="6" fill="#1E7F6B" stroke="#FFFFFF" stroke-width="0.8"/>  <!-- logo kecil sponsor nomor 1 -->
+            <circle cx="152" cy="17" r="6" fill="#E8A33D" stroke="#FFFFFF" stroke-width="0.8"/>  <!-- logo kecil sponsor nomor 2 -->
+            <circle cx="166" cy="17" r="6" fill="#FFFFFF" stroke="#FFFFFF" stroke-width="0.8"/>  <!-- logo kecil sponsor nomor 3 -->
+            <circle cx="254" cy="17" r="6" fill="#1FB5A5" stroke="#FFFFFF" stroke-width="0.8"/>  <!-- logo kecil sponsor nomor 4 -->
+            <circle cx="268" cy="17" r="6" fill="#4A3B2A" stroke="#FFFFFF" stroke-width="0.8"/>  <!-- logo kecil sponsor nomor 5 -->
+            <circle cx="282" cy="17" r="6" fill="#2E8B57" stroke="#FFFFFF" stroke-width="0.8"/>  <!-- logo kecil sponsor nomor 6 -->
+            <circle cx="118" cy="52" r="14" fill="url(#pg-bintang)"/>       <!-- kilau bintang di sisi kiri judul -->
+            <path d="M118 40V64M106 52H130" stroke="#FFFFFF" stroke-width="1.2"/>  <!-- garis silang kilau bintang -->
+            <g filter="url(#pg-cahaya)" fill="#FFFFFF">                     <!-- kelompok judul dengan efek cahaya -->
+            <text class="pg-judul" x="216" y="78" text-anchor="middle" font-size="46" textLength="164" lengthAdjust="spacingAndGlyphs">Labbaik</text>  <!-- judul baris pertama -->
+            <text class="pg-judul" x="212" y="118" text-anchor="middle" font-size="44" textLength="246" lengthAdjust="spacingAndGlyphs">Competition</text>  <!-- judul baris kedua -->
+            </g>                                                            <!-- akhir kelompok judul -->
+            <text class="pg-kutipan" x="210" y="141.0" text-anchor="middle">"Menggapai Indahnya Kehidupan dengan Mengamalkan</text>  <!-- kutipan baris 1 -->
+            <text class="pg-kutipan" x="210" y="149.2" text-anchor="middle">Nilai-Nilai Al-Qur'an yang Menjadikan Karakter Qur'ani</text>  <!-- kutipan baris 2 -->
+            <text class="pg-kutipan" x="210" y="157.4" text-anchor="middle">yang Beradab, Berilmu, dan Berprestasi."</text>  <!-- kutipan baris 3 -->
+            <rect x="34" y="174" width="164" height="120" rx="8" fill="#E7E9F5"/>  <!-- kotak isi bagian PERSYARATAN -->
+            <rect x="77.2" y="168" width="77.6" height="12" rx="6" fill="#C3C9E3"/>  <!-- label kecil PERSYARATAN -->
+            <text class="pg-label" x="116.0" y="176.6" text-anchor="middle">PERSYARATAN</text>  <!-- tulisan label PERSYARATAN -->
+            <text class="pg-teks" x="40" y="190">1.</text>                  <!-- satu baris tulisan poster -->
+            <text class="pg-teks" x="47" y="190">Peserta siswa/i aktif</text>  <!-- satu baris tulisan poster -->
+            <text class="pg-teks" x="47" y="197.6">SMA/SMK/MA se-Jawa Timur</text>  <!-- satu baris tulisan poster -->
+            <text class="pg-teks" x="40" y="208.6">2.</text>                <!-- satu baris tulisan poster -->
+            <text class="pg-teks" x="47" y="208.6">Mengisi formulir dan</text>  <!-- satu baris tulisan poster -->
+            <text class="pg-teks" x="47" y="216.2">membayar biaya pendaftaran</text>  <!-- satu baris tulisan poster -->
+            <text class="pg-teks" x="40" y="227.2">3.</text>                <!-- satu baris tulisan poster -->
+            <text class="pg-teks" x="47" y="227.2">Karya video belum pernah</text>  <!-- satu baris tulisan poster -->
+            <text class="pg-teks" x="47" y="234.79999999999998">dipublikasikan</text>  <!-- satu baris tulisan poster -->
+            <text class="pg-teks" x="40" y="245.79999999999998">4.</text>   <!-- satu baris tulisan poster -->
+            <text class="pg-teks" x="47" y="245.79999999999998">Mengikuti technical meeting</text>  <!-- satu baris tulisan poster -->
+            <text class="pg-teks" x="40" y="256.79999999999995">5.</text>   <!-- satu baris tulisan poster -->
+            <text class="pg-teks" x="47" y="256.79999999999995">Memilih 1 cabang lomba</text>  <!-- satu baris tulisan poster -->
+            <text class="pg-teks" x="47" y="264.4">(Tartil/Tilawah)</text>  <!-- satu baris tulisan poster -->
+            <rect x="204" y="174" width="96" height="34" rx="8" fill="#E7E9F5"/>  <!-- kotak isi bagian PESERTA -->
+            <rect x="224.4" y="168" width="55.2" height="12" rx="6" fill="#C3C9E3"/>  <!-- label kecil PESERTA -->
+            <text class="pg-label" x="252.0" y="176.6" text-anchor="middle">PESERTA</text>  <!-- tulisan label PESERTA -->
+            <text class="pg-biru" x="252" y="190" text-anchor="middle">SMA/SMK/MA Sederajat</text>  <!-- isi peserta baris 1 -->
+            <text class="pg-biru" x="252" y="198" text-anchor="middle">se-Jawa Timur</text>  <!-- isi peserta baris 2 -->
+            <rect x="306" y="174" width="79" height="34" rx="8" fill="#E7E9F5"/>  <!-- kotak isi bagian CABANG -->
+            <rect x="320.7" y="168" width="49.6" height="12" rx="6" fill="#C3C9E3"/>  <!-- label kecil CABANG -->
+            <text class="pg-label" x="345.5" y="176.6" text-anchor="middle">CABANG</text>  <!-- tulisan label CABANG -->
+            <text class="pg-biru" x="318" y="190">• Tartil</text>           <!-- cabang pertama -->
+            <text class="pg-biru" x="318" y="199">• Tilawah</text>          <!-- cabang kedua -->
+            <rect x="205" y="224" width="180" height="70" rx="8" fill="#E7E9F5"/>  <!-- kotak isi bagian HADIAH -->
+            <rect x="270.2" y="218" width="49.6" height="12" rx="6" fill="#C3C9E3"/>  <!-- label kecil HADIAH -->
+            <text class="pg-label" x="295.0" y="226.6" text-anchor="middle">HADIAH</text>  <!-- tulisan label HADIAH -->
+            <rect x="211" y="233" width="6" height="6" rx="1.5" fill="#E8B93D"/>  <!-- kotak warna medali Juara 1 -->
+            <text class="pg-teks" x="221" y="238">Juara 1 : Uang Pembinaan + E-Sertifikat</text>  <!-- satu baris tulisan poster -->
+            <text class="pg-teks" x="221" y="245.4">+ Trophy + Merchandise</text>  <!-- satu baris tulisan poster -->
+            <rect x="211" y="250" width="6" height="6" rx="1.5" fill="#B9C0CF"/>  <!-- kotak warna medali Juara 2 -->
+            <text class="pg-teks" x="221" y="255">Juara 2 : Uang Pembinaan + E-Sertifikat</text>  <!-- satu baris tulisan poster -->
+            <text class="pg-teks" x="221" y="262.4">+ Trophy + Merchandise</text>  <!-- satu baris tulisan poster -->
+            <rect x="211" y="267" width="6" height="6" rx="1.5" fill="#C98A4B"/>  <!-- kotak warna medali Juara 3 -->
+            <text class="pg-teks" x="221" y="272">Juara 3 : Uang Pembinaan + E-Sertifikat</text>  <!-- satu baris tulisan poster -->
+            <text class="pg-teks" x="221" y="279.4">+ Trophy + Merchandise</text>  <!-- satu baris tulisan poster -->
+            <rect x="32" y="306" width="256" height="72" rx="8" fill="#E7E9F5"/>  <!-- kotak isi bagian TIMELINE -->
+            <rect x="129.6" y="300" width="60.8" height="12" rx="6" fill="#C3C9E3"/>  <!-- label kecil TIMELINE -->
+            <text class="pg-label" x="160.0" y="308.6" text-anchor="middle">TIMELINE</text>  <!-- tulisan label TIMELINE -->
+            <rect x="38" y="314" width="70" height="26" rx="5" fill="#1B76C4"/>  <!-- kotak alur: Pendaftaran -->
+            <text class="pg-alur" x="73" y="323" text-anchor="middle">Pendaftaran</text>  <!-- judul kotak alur -->
+            <text class="pg-alur" x="73" y="330.5" text-anchor="middle">25 April - 20 Mei</text>  <!-- tanggal kotak alur -->
+            <text class="pg-alur" x="73" y="337" text-anchor="middle">2026</text>  <!-- tahun kotak alur -->
+            <rect x="114" y="314" width="70" height="26" rx="5" fill="#1B76C4"/>  <!-- kotak alur: Pengumpulan Video -->
+            <text class="pg-alur" x="149" y="323" text-anchor="middle">Pengumpulan Video</text>  <!-- judul kotak alur -->
+            <text class="pg-alur" x="149" y="330.5" text-anchor="middle">1 - 7 Juni</text>  <!-- tanggal kotak alur -->
+            <text class="pg-alur" x="149" y="337" text-anchor="middle">2026</text>  <!-- tahun kotak alur -->
+            <rect x="190" y="314" width="70" height="26" rx="5" fill="#1B76C4"/>  <!-- kotak alur: Pengumuman Finalis -->
+            <text class="pg-alur" x="225" y="323" text-anchor="middle">Pengumuman Finalis</text>  <!-- judul kotak alur -->
+            <text class="pg-alur" x="225" y="330.5" text-anchor="middle">10 Juni</text>  <!-- tanggal kotak alur -->
+            <text class="pg-alur" x="225" y="337" text-anchor="middle">2026</text>  <!-- tahun kotak alur -->
+            <rect x="76" y="347" width="70" height="26" rx="5" fill="#1B76C4"/>  <!-- kotak alur: Technical Meeting -->
+            <text class="pg-alur" x="111" y="356" text-anchor="middle">Technical Meeting</text>  <!-- judul kotak alur -->
+            <text class="pg-alur" x="111" y="363.5" text-anchor="middle">14 Juni</text>  <!-- tanggal kotak alur -->
+            <text class="pg-alur" x="111" y="370" text-anchor="middle">2026</text>  <!-- tahun kotak alur -->
+            <rect x="152" y="347" width="70" height="26" rx="5" fill="#1B76C4"/>  <!-- kotak alur: Final Offline -->
+            <text class="pg-alur" x="187" y="356" text-anchor="middle">Final Offline</text>  <!-- judul kotak alur -->
+            <text class="pg-alur" x="187" y="363.5" text-anchor="middle">16 Juni</text>  <!-- tanggal kotak alur -->
+            <text class="pg-alur" x="187" y="370" text-anchor="middle">2026</text>  <!-- tahun kotak alur -->
+            <path d="M108 327H114M184 327H190M260 327V343H222M152 360H146" fill="none" stroke="#33405F" stroke-width="0.9"/>  <!-- garis penghubung antar kotak alur -->
+            <rect x="300" y="314" width="85" height="56" rx="8" fill="#E7E9F5"/>  <!-- kotak isi bagian BIAYA -->
+            <rect x="320.5" y="308" width="44.0" height="12" rx="6" fill="#C3C9E3"/>  <!-- label kecil BIAYA -->
+            <text class="pg-label" x="342.5" y="316.6" text-anchor="middle">BIAYA</text>  <!-- tulisan label BIAYA -->
+            <text class="pg-judul" x="342" y="352" text-anchor="middle" fill="#1B76C4" font-size="30" font-style="normal">45K</text>  <!-- nominal biaya pendaftaran -->
+            <rect x="40" y="392" width="158" height="44" rx="8" fill="#E7E9F5"/>  <!-- kotak isi bagian PENDAFTARAN -->
+            <rect x="87.0" y="386" width="64.0" height="12" rx="6" fill="#C3C9E3"/>  <!-- label kecil PENDAFTARAN -->
+            <text class="pg-label" x="119.0" y="394.6" text-anchor="middle">PENDAFTARAN</text>  <!-- tulisan label PENDAFTARAN -->
+            <path d="M52.0 400.0h3.4v3.4h-3.4zM55.4 400.0h3.4v3.4h-3.4zM58.8 400.0h3.4v3.4h-3.4zM62.2 400.0h3.4v3.4h-3.4zM65.6 400.0h3.4v3.4h-3.4zM72.4 400.0h3.4v3.4h-3.4zM75.8 400.0h3.4v3.4h-3.4zM79.2 400.0h3.4v3.4h-3.4zM52.0 403.4h3.4v3.4h-3.4zM58.8 403.4h3.4v3.4h-3.4zM62.2 403.4h3.4v3.4h-3.4zM69.0 403.4h3.4v3.4h-3.4zM72.4 403.4h3.4v3.4h-3.4zM79.2 403.4h3.4v3.4h-3.4zM52.0 406.8h3.4v3.4h-3.4zM55.4 406.8h3.4v3.4h-3.4zM58.8 406.8h3.4v3.4h-3.4zM62.2 406.8h3.4v3.4h-3.4zM69.0 406.8h3.4v3.4h-3.4zM72.4 406.8h3.4v3.4h-3.4zM75.8 406.8h3.4v3.4h-3.4zM79.2 406.8h3.4v3.4h-3.4zM52.0 410.2h3.4v3.4h-3.4zM55.4 410.2h3.4v3.4h-3.4zM58.8 410.2h3.4v3.4h-3.4zM62.2 410.2h3.4v3.4h-3.4zM69.0 410.2h3.4v3.4h-3.4zM72.4 410.2h3.4v3.4h-3.4zM55.4 413.6h3.4v3.4h-3.4zM62.2 413.6h3.4v3.4h-3.4zM69.0 413.6h3.4v3.4h-3.4zM72.4 413.6h3.4v3.4h-3.4zM75.8 413.6h3.4v3.4h-3.4zM79.2 413.6h3.4v3.4h-3.4zM55.4 417.0h3.4v3.4h-3.4zM65.6 417.0h3.4v3.4h-3.4zM72.4 417.0h3.4v3.4h-3.4zM75.8 417.0h3.4v3.4h-3.4zM79.2 417.0h3.4v3.4h-3.4zM52.0 420.4h3.4v3.4h-3.4zM55.4 420.4h3.4v3.4h-3.4zM58.8 420.4h3.4v3.4h-3.4zM65.6 420.4h3.4v3.4h-3.4zM69.0 420.4h3.4v3.4h-3.4zM75.8 420.4h3.4v3.4h-3.4zM79.2 420.4h3.4v3.4h-3.4zM52.0 423.8h3.4v3.4h-3.4zM58.8 423.8h3.4v3.4h-3.4zM69.0 423.8h3.4v3.4h-3.4zM52.0 427.2h3.4v3.4h-3.4zM55.4 427.2h3.4v3.4h-3.4zM58.8 427.2h3.4v3.4h-3.4zM65.6 427.2h3.4v3.4h-3.4zM72.4 427.2h3.4v3.4h-3.4zM75.8 427.2h3.4v3.4h-3.4z" fill="#111827"/>  <!-- kode QR (hiasan, ganti dengan QR asli) -->
+            <text class="pg-garis" x="88" y="412">bit.ly/LabbaikCompetition</text>  <!-- alamat pendaftaran, bergaris bawah -->
+            <text class="pg-garis" x="88" y="420">2026</text>               <!-- lanjutan alamat pendaftaran -->
+            <rect x="202" y="392" width="174" height="44" rx="8" fill="#E7E9F5"/>  <!-- kotak isi bagian LOKASI -->
+            <rect x="264.0" y="386" width="50.0" height="12" rx="6" fill="#C3C9E3"/>  <!-- label kecil LOKASI -->
+            <text class="pg-label" x="289.0" y="394.6" text-anchor="middle">LOKASI</text>  <!-- tulisan label LOKASI -->
+            <circle cx="222" cy="414" r="10" fill="#FFFFFF" stroke="#C3C9E3" stroke-width="0.8"/>  <!-- lingkaran putih penanda lokasi -->
+            <path d="M222 420c-4-4-5-6-5-8a5 5 0 0 1 10 0c0 2-1 4-5 8Z" fill="#E4573D"/>  <!-- ikon pin merah -->
+            <circle cx="222" cy="412" r="1.8" fill="#FFFFFF"/>              <!-- titik putih di tengah pin -->
+            <text class="pg-teks" x="240" y="412" font-weight="700">Gedung Auditorium</text>  <!-- nama gedung -->
+            <text class="pg-teks" x="240" y="420" font-weight="700">Politeknik Negeri Jember</text>  <!-- nama kampus lokasi -->
+            <rect x="50" y="452" width="136" height="34" rx="8" fill="#E7E9F5"/>  <!-- kotak isi bagian NARAHUBUNG -->
+            <rect x="87.0" y="446" width="62.0" height="12" rx="6" fill="#C3C9E3"/>  <!-- label kecil NARAHUBUNG -->
+            <text class="pg-label" x="118.0" y="454.6" text-anchor="middle">NARAHUBUNG</text>  <!-- tulisan label NARAHUBUNG -->
+            <text class="pg-teks" x="58" y="467" font-weight="600">+62 838-3537-1950 (Admin 1)</text>  <!-- satu baris tulisan poster -->
+            <text class="pg-teks" x="58" y="476" font-weight="600">+62 8xx-xxxx-xxxx (Admin 2)</text>  <!-- satu baris tulisan poster -->
+            <rect x="224" y="452" width="128" height="40" rx="8" fill="#E7E9F5"/>  <!-- kotak isi bagian MEDIA PARTNER -->
+            <rect x="253.0" y="446" width="70.0" height="12" rx="6" fill="#C3C9E3"/>  <!-- label kecil MEDIA PARTNER -->
+            <text class="pg-label" x="288.0" y="454.6" text-anchor="middle">MEDIA PARTNER</text>  <!-- tulisan label MEDIA PARTNER -->
+            <circle cx="240" cy="476" r="8" fill="#1F2937" stroke="#FFFFFF" stroke-width="0.6"/>  <!-- logo media partner 1 -->
+            <circle cx="258" cy="476" r="8" fill="#111827" stroke="#FFFFFF" stroke-width="0.6"/>  <!-- logo media partner 2 -->
+            <circle cx="276" cy="476" r="8" fill="#0F172A" stroke="#FFFFFF" stroke-width="0.6"/>  <!-- logo media partner 3 -->
+            <circle cx="298" cy="476" r="8" fill="#F8C9E8"/>                <!-- logo media partner 4 berwarna merah muda -->
+            <path d="M293 478q5-9 10 0" fill="none" stroke="#7B6BD6" stroke-width="1.4"/>  <!-- lengkung ungu pada logo media partner -->
+            <rect x="22" y="500" width="376" height="20" rx="6" fill="#E7E9F5"/>  <!-- bar putih untuk akun media sosial -->
+            <circle cx="33" cy="510" r="3" fill="#D6249F"/>                 <!-- titik ikon sosial 1 -->
+            <text class="pg-teks" x="39" y="512.2">@ukmlabbaik</text>       <!-- akun sosial 1 -->
+            <circle cx="115" cy="510" r="3" fill="#E4573D"/>                <!-- titik ikon sosial 2 -->
+            <text class="pg-teks" x="121" y="512.2">UKM LABBAIK Official</text>  <!-- akun sosial 2 -->
+            <circle cx="217" cy="510" r="3" fill="#2563EB"/>                <!-- titik ikon sosial 3 -->
+            <text class="pg-teks" x="223" y="512.2">ukm.labbaik@polije.ac.id</text>  <!-- akun sosial 3 -->
+            <circle cx="333" cy="510" r="3" fill="#111827"/>                <!-- titik ikon sosial 4 -->
+            <text class="pg-teks" x="339" y="512.2">083835371950</text>     <!-- akun sosial 4 -->
+            </symbol>                                                       <!-- akhir simbol poster -->
+            </svg>                                                          <!-- akhir svg tersembunyi -->
+
+        <!-- ============================================================
+             BAGIAN 3: HERO (KOTAK GRADASI DI BELAKANG JUDUL HALAMAN)
+             Warna gradasi diatur di kompetisi.css: --warna-navy ke --warna-biru-tua.
+             ============================================================ -->
+        <section class="hero-kom" aria-labelledby="judul-hero">             <!-- kotak panjang bergradasi di bagian atas halaman -->
+            <div class="hero-kom-isi">                                      <!-- pembungkus agar isi hero rapi di layar yang sangat lebar -->
+                <div class="hero-kom-teks">                                 <!-- kolom kiri: judul, deskripsi, dan info singkat -->
+                    <h1 id="judul-hero">Labbaik Competition 2026</h1>       <!-- judul lomba, ganti di sini jika berubah -->
+                    <p>Ajang lomba islami untuk siswa SMA/SMK/MA sederajat se-Jawa Timur dalam bidang Tilawah dan Tartil. Mari jadikan kompetisi ini sebagai langkah untuk mengembangkan bakat sekaligus menebarkan syiar Al-Qur'an.</p>  <!-- deskripsi singkat lomba -->
+                    <ul class="chip-daftar">                                <!-- daftar info singkat berbentuk kotak kecil -->
+                        <li class="chip">                                   <!-- info tanggal -->
+                            <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg>  <!-- ikon kalender -->
+                            <span>15 Jan – 28 Feb 2025</span>               <!-- tanggal pelaksanaan -->
+                        </li>                                               <!-- akhir info tanggal -->
+                        <li class="chip">                                   <!-- info lokasi -->
+                            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>  <!-- ikon lokasi -->
+                            <span>Jakarta, Indonesia</span>                 <!-- lokasi pelaksanaan -->
+                        </li>                                               <!-- akhir info lokasi -->
+                    </ul>                                                   <!-- akhir daftar info -->
+                </div>                                                      <!-- akhir kolom teks -->
+                <button class="poster-tombol poster-hero" type="button" data-zoom aria-label="Perbesar poster Labbaik Competition 2026">  <!-- tombol poster di kanan, jika diklik poster diperbesar -->
+                    <svg class="poster-gambar" viewBox="0 0 420 532" role="img" aria-label="Poster Labbaik Competition 2026"><use href="#poster-labbaik"/></svg>  <!-- memanggil gambar poster dari BAGIAN 2 -->
+                </button>                                                   <!-- akhir tombol poster -->
+            </div>                                                          <!-- akhir pembungkus hero -->
+        </section>                                                          <!-- akhir hero -->
+
+        <!-- ============================================================
+             BAGIAN 4: JUDUL HALAMAN DAN FILTER PENCARIAN
+             ============================================================ -->
+        <section class="wadah-kom kom-atas">                                <!-- bagian judul dan filter -->
+            <div class="kom-judul">                                         <!-- baris judul dan tombol filter aktif -->
+                <div>                                                       <!-- pembungkus judul dan keterangan -->
+                    <h2>Kompetisi Labbaik</h2>                              <!-- judul halaman -->
+                    <p>Temukan dan ikuti kompetisi yang tersedia</p>        <!-- keterangan judul -->
+                </div>                                                      <!-- akhir pembungkus judul -->
+                <span class="filter-aktif" id="filter-aktif" aria-live="polite">  <!-- penanda jumlah filter yang sedang dipakai -->
+                    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M22 3H2l8 9.46V19l4 2v-8.54L22 3Z"/></svg>  <!-- ikon corong filter -->
+                    <span id="filter-aktif-angka">Filter Aktif: 0</span>    <!-- tulisan jumlah filter, diubah oleh kompetisi.js -->
+                </span>                                                     <!-- akhir penanda filter -->
+            </div>                                                          <!-- akhir baris judul -->
+
+            <form class="filter-kartu" id="form-filter" novalidate autocomplete="off">  <!-- kartu berisi kotak pencarian, tanggal, dan tombol -->
+                <div class="filter-kolom filter-kata">                      <!-- kolom kata kunci -->
+                    <label for="kata-kunci">Kata kunci</label>              <!-- label kolom, terhubung ke input lewat for dan id -->
+                    <div class="input-kotak">                               <!-- kotak input dengan ikon di dalamnya -->
+                        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>  <!-- ikon kaca pembesar -->
+                        <input type="text" id="kata-kunci" name="kata-kunci" placeholder="Cari kompetisi..." maxlength="60">  <!-- isian kata kunci, boleh huruf dan angka -->
+                    </div>                                                  <!-- akhir kotak input -->
+                </div>                                                      <!-- akhir kolom kata kunci -->
+
+                <div class="filter-kolom">                                  <!-- kolom tanggal mulai -->
+                    <label for="tgl-dari">Dari tanggal</label>              <!-- label kolom -->
+                    <div class="input-kotak input-tanggal">                 <!-- kotak input tanggal -->
+                        <button class="tombol-kalender" type="button" data-kalender="tgl-dari" aria-label="Buka kalender Dari tanggal">  <!-- tombol ikon kalender, jika diklik kalender muncul -->
+                            <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg>  <!-- ikon kalender -->
+                        </button>                                           <!-- akhir tombol kalender -->
+                        <input type="text" id="tgl-dari" name="tgl-dari" placeholder="gg / bb / tttt" inputmode="numeric" maxlength="10" data-tanggal>  <!-- isian tanggal, cukup ketik angka (contoh 15012026) -->
+                    </div>                                                  <!-- akhir kotak tanggal -->
+                </div>                                                      <!-- akhir kolom tanggal mulai -->
+
+                <div class="filter-kolom">                                  <!-- kolom tanggal akhir -->
+                    <label for="tgl-sampai">Sampai tanggal</label>          <!-- label kolom -->
+                    <div class="input-kotak input-tanggal">                 <!-- kotak input tanggal -->
+                        <button class="tombol-kalender" type="button" data-kalender="tgl-sampai" aria-label="Buka kalender Sampai tanggal">  <!-- tombol ikon kalender -->
+                            <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg>  <!-- ikon kalender -->
+                        </button>                                           <!-- akhir tombol kalender -->
+                        <input type="text" id="tgl-sampai" name="tgl-sampai" placeholder="gg / bb / tttt" inputmode="numeric" maxlength="10" data-tanggal>  <!-- isian tanggal akhir -->
+                    </div>                                                  <!-- akhir kotak tanggal -->
+                </div>                                                      <!-- akhir kolom tanggal akhir -->
+
+                <div class="filter-tombol">                                 <!-- kelompok tombol Cari dan Reset -->
+                    <button class="tombol tombol-gelap" type="submit">      <!-- tombol Cari (juga jalan saat menekan Enter) -->
+                        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>  <!-- ikon kaca pembesar -->
+                        Cari                                                <!-- tulisan tombol -->
+                    </button>                                               <!-- akhir tombol Cari -->
+                    <button class="tombol tombol-terang" type="reset" id="tombol-reset">  <!-- tombol Reset, mengosongkan semua isian -->
+                        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/></svg>  <!-- ikon putar ulang -->
+                        Reset                                               <!-- tulisan tombol -->
+                    </button>                                               <!-- akhir tombol Reset -->
+                </div>                                                      <!-- akhir kelompok tombol -->
+            </form>                                                         <!-- akhir kartu filter -->
+            <p class="pesan-filter" id="pesan-filter" role="alert" hidden></p>  <!-- pesan kesalahan tanggal, tampil hanya jika perlu -->
+        </section>                                                          <!-- akhir bagian filter -->
+
+        <!-- ============================================================
+             BAGIAN 5: DAFTAR KOMPETISI
+             Untuk menambah kompetisi baru: salin satu blok <article class="kartu-kompetisi"> sampai penutupnya,
+             lalu ubah isi dan data-mulai / data-selesai (format tahun-bulan-tanggal) agar filter tanggal ikut bekerja.
+             ============================================================ -->
+        <section class="wadah-kom kom-daftar" aria-labelledby="judul-daftar">  <!-- bagian daftar kompetisi -->
+            <h2 class="judul-tersedia" id="judul-daftar">                   <!-- judul kecil "Tersedia" -->
+                <span class="garis-judul" aria-hidden="true"></span>        <!-- garis tegak hitam di kiri tulisan -->
+                Tersedia                                                    <!-- tulisan judul -->
+                <span class="badge-gelap" id="jumlah-kompetisi" aria-live="polite">1 kompetisi</span>  <!-- jumlah kompetisi yang tampil, diubah oleh kompetisi.js -->
+            </h2>                                                           <!-- akhir judul tersedia -->
+
+            <article class="kartu-kompetisi" data-mulai="2025-01-15" data-selesai="2025-02-28">  <!-- satu kartu kompetisi, data-mulai dan data-selesai dipakai filter tanggal -->
+                <button class="poster-tombol poster-kartu" type="button" data-zoom aria-label="Perbesar poster Labbaik Competition 2026">  <!-- poster di kiri kartu, jika diklik diperbesar -->
+                    <svg class="poster-gambar" viewBox="0 0 420 532" role="img" aria-label="Poster Labbaik Competition 2026"><use href="#poster-labbaik"/></svg>  <!-- memanggil gambar poster dari BAGIAN 2 -->
+                </button>                                                   <!-- akhir tombol poster -->
+                <div class="kartu-isi">                                     <!-- kolom kanan berisi keterangan lomba -->
+                    <div class="tag-baris">                                 <!-- baris dua tag -->
+                        <span class="tag tag-terang">MTQ Nasional</span>    <!-- tag kategori lomba -->
+                        <span class="tag tag-gelap">Pendaftaran Dibuka</span>  <!-- tag status pendaftaran -->
+                    </div>                                                  <!-- akhir baris tag -->
+                    <h3>LABBAIK COMPETITION 2026</h3>                       <!-- nama lomba -->
+                    <ul class="meta-baris">                                 <!-- baris tanggal, lokasi, dan peserta -->
+                        <li>                                                <!-- info tanggal -->
+                            <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg>  <!-- ikon kalender -->
+                            15 Jan – 28 Feb 2025                            <!-- tanggal -->
+                        </li>                                               <!-- akhir info tanggal -->
+                        <li>                                                <!-- info lokasi -->
+                            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>  <!-- ikon lokasi -->
+                            Jember, Indonesia                               <!-- lokasi -->
+                        </li>                                               <!-- akhir info lokasi -->
+                        <li>                                                <!-- info peserta -->
+                            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/></svg>  <!-- ikon orang -->
+                            Terbuka untuk umum                              <!-- keterangan peserta -->
+                        </li>                                               <!-- akhir info peserta -->
+                    </ul>                                                   <!-- akhir baris info -->
+                    <p class="kartu-deskripsi">Ajang lomba islami untuk siswa SMA/SMK/MA sederajat se-Jawa Timur dalam bidang Tilawah dan Tartil. Mari jadikan kompetisi ini sebagai langkah untuk mengembangkan bakat sekaligus menebarkan syiar Al-Qur'an.</p>  <!-- deskripsi lomba -->
+                    <div class="timeline-baris">                            <!-- baris jadwal pendaftaran dan final -->
+                        <span class="timeline-label">Timeline:</span>       <!-- tulisan "Timeline:" -->
+                        <span class="timeline-chip">Daftar: 25 April – 20 Mei 2026</span>  <!-- jadwal pendaftaran -->
+                        <span class="timeline-garis" aria-hidden="true"></span>  <!-- garis pendek penghubung -->
+                        <span class="timeline-final">Final: 16 Juni 2026</span>  <!-- jadwal final -->
+                    </div>                                                  <!-- akhir baris jadwal -->
+                    <div class="aksi-baris">                                <!-- baris dua tombol -->
+                        <!-- GANTI LINK BUKU PANDUAN DI href BERIKUT JIKA BERUBAH. -->
+                        <a class="tombol tombol-terang" href="https://drive.google.com/drive/folders/11ygtkSnIFDS-0MglbIKbfNFqdzHyaIFW?usp=drive_link" target="_blank" rel="noopener noreferrer">  <!-- tombol Buku Panduan, membuka folder Google Drive di tab baru -->
+                            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg>  <!-- ikon buku -->
+                            Buku Panduan                                    <!-- tulisan tombol -->
+                        </a>                                                <!-- akhir tombol Buku Panduan -->
+                        <!-- GANTI LINK PENDAFTARAN DI href BERIKUT JIKA BERUBAH. -->
+                        <a class="tombol tombol-gelap" href="https://docs.google.com/forms/d/e/1FAIpQLSe8uY3vUewDQ36UwXQM2YR-n12Y8yEMZbn3EDdSbjw8qhtNoA/closedform" target="_blank" rel="noopener noreferrer">  <!-- tombol Daftar, membuka link pendaftaran di tab baru -->
+                            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20h9"/><path d="M16.5 3.5a2.12 2.12 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg>  <!-- ikon pensil -->
+                            Daftar                                          <!-- tulisan tombol -->
+                        </a>                                                <!-- akhir tombol Daftar -->
+                    </div>                                                  <!-- akhir baris tombol -->
+                </div>                                                      <!-- akhir kolom keterangan -->
+            </article>                                                      <!-- akhir kartu kompetisi -->
+
+            <p class="kosong" id="kosong" hidden>Tidak ada kompetisi yang cocok dengan pencarianmu. Coba ubah kata kunci atau rentang tanggal.</p>  <!-- pesan jika hasil pencarian kosong -->
+        </section>                                                          <!-- akhir bagian daftar -->
+    </main>                                                                 <!-- akhir isi utama -->
+
+    <!-- ============================================================
+         BAGIAN 6: POSTER DIPERBESAR (LIGHTBOX)
+         Muncul saat poster diklik, ditutup dengan tombol X, Esc, atau klik area gelap.
+         ============================================================ -->
+    <div class="lightbox" id="lightbox" hidden role="dialog" aria-modal="true" aria-label="Poster diperbesar">  <!-- lapisan gelap penuh layar untuk poster besar -->
+        <button class="lightbox-tutup" id="lightbox-tutup" type="button" aria-label="Tutup poster">  <!-- tombol X penutup -->
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg>  <!-- ikon X -->
+        </button>                                                           <!-- akhir tombol penutup -->
+        <svg class="lightbox-poster" viewBox="0 0 420 532" role="img" aria-label="Poster Labbaik Competition 2026"><use href="#poster-labbaik"/></svg>  <!-- poster ukuran besar -->
+    </div>                                                                  <!-- akhir lightbox -->
+
+    <!-- ============================================================
+         BAGIAN 7: KALENDER (DIISI OLEH kompetisi.js)
+         ============================================================ -->
+    <div class="kalender" id="kalender" hidden role="dialog" aria-label="Pilih tanggal"></div>  <!-- wadah kalender kecil, isinya dibuat oleh JavaScript -->
+
+    <!-- ============================================================
+         BAGIAN 8: FOOTER
+         ============================================================ -->
+    <footer class="site-footer">                                            <!-- bagian kaki halaman berwarna navy -->
+        <div class="footer-utama">                                          <!-- pembungkus tiga kolom footer -->
+
+            <!-- BAGIAN 8A: IDENTITAS DAN ALAMAT -->
+            <div class="footer-kolom footer-identitas">                     <!-- kolom kiri: logo dan alamat -->
+                <a class="footer-brand" href="index.html">                  <!-- link logo footer menuju Halaman Utama (index.html) -->
+                    <img src="images/logo-labbaik.png" alt="Logo UKM LABBAIK">  <!-- logo kecil di footer -->
+                    <span>                                                  <!-- pembungkus nama dan slogan -->
+                        <strong>UKM LABBAIK</strong>                        <!-- nama organisasi -->
+                        <small>Berkarya · Berkarakter · Berdampak</small>   <!-- slogan, ganti di sini jika berubah -->
+                    </span>                                                 <!-- akhir pembungkus -->
+                </a>                                                        <!-- akhir link logo footer -->
+                <h2 class="footer-alamat-judul">                            <!-- judul kecil "Alamat" -->
+                    <svg class="ikon-pin" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>  <!-- ikon penanda lokasi -->
+                    Alamat                                                  <!-- tulisan judul alamat -->
+                </h2>                                                       <!-- akhir judul alamat -->
+                <!-- GANTI ALAMAT SEKRETARIAT DI BAGIAN BERIKUT JIKA BERUBAH. -->
+                <address>                                                   <!-- tag khusus untuk alamat -->
+                    Jl. Mastrip PO BOX 164,<br>                             <!-- baris alamat 1, br = pindah baris -->
+                    Jember - Jawa Timur<br>                                 <!-- baris alamat 2 -->
+                    Indonesia                                               <!-- baris alamat 3 -->
+                </address>                                                  <!-- akhir alamat -->
+            </div>                                                          <!-- akhir kolom identitas -->
+
+            <!-- BAGIAN 8B: NAVIGASI FOOTER -->
+            <div class="footer-kolom footer-navigasi">                      <!-- kolom tengah: daftar link halaman -->
+                <h2>NAVIGASI</h2>                                           <!-- judul kolom navigasi -->
+                <a href="index.html">Halaman Utama</a>                      <!-- link ke Halaman Utama (langsung tampil di paling atas) -->
+                <a href="struktur_organisasi.html">Struktur Organisasi</a>  <!-- link ke halaman struktur organisasi -->
+                <a href="halaman_kompetisi.html">Kompetisi</a>                      <!-- link ke halaman kompetisi -->
+                <a href="halaman_keuangan.html">Keuangan</a>                        <!-- link ke halaman keuangan -->
+                <a href="halaman_galeri(1).html">Galeri</a>                            <!-- link ke halaman galeri -->
+                <a href="halaman_aspirasi.html">Aspirasi</a>                        <!-- link ke halaman aspirasi -->
+            </div>                                                          <!-- akhir kolom navigasi -->
+
+            <!-- BAGIAN 8C: MEDIA SOSIAL DAN KONTAK
+                 Ganti nilai href (alamat link) dan teks kecil di bawah nama jika berubah. -->
+            <div class="footer-kolom footer-sosial">                        <!-- kolom kanan: media sosial dan kontak -->
+                <h2>IKUTI KAMI</h2>                                         <!-- judul kolom sosial -->
+                <div class="sosial-grid">                                   <!-- susunan dua kolom kontak -->
+                    <a class="sosial-item" href="https://www.instagram.com/ukmlabbaik?knvt=MTh5YWswcHdubXpiZg==" target="_blank" rel="noopener noreferrer">  <!-- link Instagram, dibuka di tab baru -->
+                        <span class="sosial-ikon ig" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="2" y="2" width="20" height="20" rx="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><path d="M17.5 6.5h.01"/></svg></span>  <!-- kotak ikon Instagram -->
+                        <span class="sosial-teks"><strong>Instagram</strong><small>ukmlabbaik</small></span>  <!-- nama dan akun Instagram -->
+                    </a>                                                    <!-- akhir link Instagram -->
+                    <a class="sosial-item" href="https://wa.me/6283835371950" target="_blank" rel="noopener noreferrer">  <!-- link WhatsApp (nomor ditulis dengan awalan 62) -->
+                        <span class="sosial-ikon wa" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"/></svg></span>  <!-- kotak ikon WhatsApp -->
+                        <span class="sosial-teks"><strong>WhatsApp</strong><small>083835371950</small></span>  <!-- nama dan nomor WhatsApp -->
+                    </a>                                                    <!-- akhir link WhatsApp -->
+                    <a class="sosial-item" href="https://youtube.com/@ukmlabbaikofficial?si=y-AkjwFcgKtFW7fB" target="_blank" rel="noopener noreferrer">  <!-- link YouTube, dibuka di tab baru -->
+                        <span class="sosial-ikon yt" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M2.5 17a24.12 24.12 0 0 1 0-10 2 2 0 0 1 1.4-1.4 49.56 49.56 0 0 1 16.2 0A2 2 0 0 1 21.5 7a24.12 24.12 0 0 1 0 10 2 2 0 0 1-1.4 1.4 49.55 49.55 0 0 1-16.2 0A2 2 0 0 1 2.5 17"/><path d="m10 15 5-3-5-3z"/></svg></span>  <!-- kotak ikon YouTube -->
+                        <span class="sosial-teks"><strong>YouTube</strong><small>UKM LABBAIK Official</small></span>  <!-- nama dan akun YouTube -->
+                    </a>                                                    <!-- akhir link YouTube -->
+                    <a class="sosial-item" href="mailto:ukm.labbaik@polije.ac.id">  <!-- link email, membuka aplikasi email -->
+                        <span class="sosial-ikon em" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg></span>  <!-- kotak ikon email -->
+                        <span class="sosial-teks"><strong>Email</strong><small>ukm.labbaik@polije.ac.id</small></span>  <!-- nama dan alamat email -->
+                    </a>                                                    <!-- akhir link email -->
+                </div>                                                      <!-- akhir susunan kontak -->
+            </div>                                                          <!-- akhir kolom sosial -->
+        </div>                                                              <!-- akhir pembungkus tiga kolom -->
+
+        <!-- BAGIAN 8D: BARIS COPYRIGHT PALING BAWAH -->
+        <div class="footer-bawah">                                          <!-- garis paling bawah berwarna lebih gelap -->
+            <div class="footer-bawah-isi">                                  <!-- pembungkus dua tulisan copyright -->
+                <span>© Copyright <strong>UKM Labbaik</strong>.</span>      <!-- tulisan hak cipta di kiri -->
+                <span>Development by BaksoTech</span>                       <!-- tulisan pembuat di kanan -->
+            </div>                                                          <!-- akhir pembungkus copyright -->
+        </div>                                                              <!-- akhir baris copyright -->
+    </footer>                                                               <!-- akhir footer -->
+
+    <!-- ============================================================
+         PEMANGGILAN JAVASCRIPT
+         kompetisi.js = menu HP, kembali ke atas, efek pindah halaman, filter, kalender, dan poster besar.
+         ============================================================ -->
+    <script src="kompetisi.js" defer></script>                              <!-- memanggil file JavaScript (semua program halaman ada di sini) -->
+</body>                                                                     <!-- akhir bagian isi -->
+</html>                                                                     <!-- akhir dokumen HTML -->
