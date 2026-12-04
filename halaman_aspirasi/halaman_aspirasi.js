@@ -8,7 +8,7 @@ const SITE = {
   },
 
   nav: [
-    { label: "Halaman Utama", href: "halaman_utama.html" },
+    { label: "Halaman Utama", href: "index.html" },
     { label: "Struktur Organisasi", href: "halaman_struktur_organisasi.html" },
     { label: "Keuangan", href: "halaman_infaq.html" },
     { label: "Kompetisi", href: "halaman_kompetisi.html" },
