@@ -8,12 +8,12 @@ const SITE = {
   },
 
   nav: [
-    { label: "Halaman Utama", href: "index.html" },
-    { label: "Struktur Organisasi", href: "halaman_struktur_organisasi.html" },
-    { label: "Keuangan", href: "halaman_infaq.html" },
-    { label: "Kompetisi", href: "halaman_kompetisi.html" },
-    { label: "Galeri", href: "halaman_galeri(1).html" },
-    { label: "Aspirasi", href: "halaman_aspirasi.html" },
+    { label: "Halaman Utama", href: "../halaman_utama/index.html" },
+    { label: "Struktur Organisasi", href: "../halaman_struktur_organisasi/halaman_struktur_organisasi.html" },
+    { label: "Keuangan", href: "../halaman_infaq/halaman_infaq.html" },
+    { label: "Kompetisi", href: "../halaman_kompetisi/halaman_kompetisi.html" },
+    { label: "Galeri", href: "../galeri/halaman_galeri(1).html" },
+    { label: "Aspirasi", href: "../halaman_aspirasi/halaman_aspirasi.html" },
   ],
 
   footer: {
