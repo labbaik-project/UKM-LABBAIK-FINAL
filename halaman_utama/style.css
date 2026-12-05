@@ -1,0 +1,1091 @@
+/* ============================================================
+   STYLE.CSS - HALAMAN UTAMA UKM LABBAIK
+   Semua warna, ukuran, font, posisi, jarak, dan animasi diatur di sini.
+   Urutan file: 0 Variabel, 1 Pengaturan dasar, 2 Header, 3 Hero,
+   4 Tentang Kami, 5 Visi Misi, 6 FAQ, 7 Footer,
+   8 Tablet, 9 HP, 10 Preferensi gerak.
+   ============================================================ */
+
+/* ============================================================
+   BAGIAN 0: VARIABEL (WARNA, FONT, UKURAN, ANIMASI)
+   Ubah nilai di sini, maka seluruh halaman ikut berubah.
+   Cara memakai variabel: var(--nama-variabel)
+   ============================================================ */
+:root {                                                                     /* :root = wadah variabel yang bisa dipakai di seluruh halaman */
+
+    /* --- Warna dari Figma --- */
+    --warna-krem: #F8F3E3;                                                  /* krem: warna latar halaman dan header */
+    --warna-kuning: #EBCB25;                                                /* kuning tua: judul hero, tombol menu aktif, bar Visi & Misi */
+    --warna-kuning-muda: #FAEA7D;                                           /* kuning muda: garis tepi kartu FAQ dan keuntungan */
+    --warna-navy: #111827;                                                  /* navy: kartu, footer, teks utama */
+    --warna-slate: #374151;                                                 /* abu kebiruan: kapsul menu navigasi */
+    --warna-abu: #E5E7EB;                                                   /* abu muda: garis pemisah */
+    --warna-biru: #489FE5;                                                  /* biru: pil dan lingkaran dekorasi */
+    --warna-hijau: #1B4332;                                                 /* hijau tua: ikon lokasi di footer */
+    --warna-putih: #FFFFFF;                                                 /* putih: kartu FAQ dan teks di atas navy */
+
+    /* --- Warna tambahan (diambil dari pengecekan desain) --- */
+    --warna-navy-gelap: #0D1117;                                            /* navy lebih gelap: baris copyright paling bawah */
+    --warna-teks-redup: #6B7280;                                            /* abu untuk teks keterangan */
+    --warna-teks-footer: #9CA3AF;                                           /* abu terang untuk teks di footer */
+
+    /* --- Warna ikon media sosial (ikon dan latar kotaknya) --- */
+    --ig: #E1306C;                                                          /* warna ikon Instagram */
+    --ig-latar: #261B2E;                                                    /* latar kotak Instagram */
+    --wa: #25D366;                                                          /* warna ikon WhatsApp */
+    --wa-latar: #132C2D;                                                    /* latar kotak WhatsApp */
+    --yt: #EF4444;                                                          /* warna ikon YouTube */
+    --yt-latar: #2A1A22;                                                    /* latar kotak YouTube */
+    --em: #3B82F6;                                                          /* warna ikon email */
+    --em-latar: #15233C;                                                    /* latar kotak email */
+
+    /* --- Font --- */
+    --font-judul: "Rakkas", Georgia, serif;                                 /* font judul (jika gagal dimuat, dipakai Georgia) */
+    --font-isi: "Ag Text", "Inter", Arial, sans-serif;                      /* font teks biasa (urutan: Ag Text, Inter, lalu Arial) */
+
+    /* --- Ukuran --- */
+    --tinggi-header: 78px;                                                  /* tinggi header */
+    --lebar-konten: 975px;                                                  /* lebar maksimal konten Tentang Kami */
+    --lebar-kartu: 885px;                                                   /* lebar maksimal kartu visi, misi, dan keuntungan */
+    --lebar-faq: 880px;                                                     /* lebar maksimal daftar FAQ */
+    --lebar-footer: 1140px;                                                 /* lebar maksimal isi footer */
+    --radius-kartu: 12px;                                                   /* kelengkungan sudut kartu */
+    --bayangan-kartu: 4px 5px 8px rgba(17, 24, 39, 0.3);                    /* bayangan kartu (bergeser ke kanan bawah) */
+    --bayangan-ringan: 3px 4px 4px rgba(17, 24, 39, 0.25);                  /* bayangan lebih tipis untuk kartu FAQ dan bar */
+
+    /* --- Animasi --- */
+    --durasi-cepat: 200ms;                                                  /* lama efek hover (disorot kursor) */
+    --durasi-faq: 350ms;                                                    /* lama FAQ membuka dan menutup */
+}
+
+/* ============================================================
+   BAGIAN 1: PENGATURAN DASAR
+   ============================================================ */
+*, *::before, *::after {                                                    /* aturan untuk semua elemen */
+    box-sizing: border-box;                                                 /* lebar elemen sudah termasuk padding dan border */
+}
+
+html {                                                                      /* elemen paling luar halaman */
+    scroll-behavior: smooth;                                                /* gulir halus saat pindah posisi */
+    scroll-padding-top: var(--tinggi-header);                               /* sisakan jarak agar tidak tertutup header saat gulir */
+    -webkit-text-size-adjust: 100%;                                         /* mencegah HP memperbesar teks sendiri */
+}
+
+body {                                                                      /* seluruh isi halaman */
+    margin: 0;                                                              /* hapus jarak bawaan browser */
+    background: var(--warna-krem);                                          /* warna latar halaman */
+    color: var(--warna-navy);                                               /* warna teks bawaan */
+    font-family: var(--font-isi);                                           /* jenis font teks bawaan */
+    font-size: 14px;                                                        /* ukuran teks bawaan */
+    line-height: 1.6;                                                       /* jarak antarbaris teks */
+    animation: masuk 450ms ease both;                                       /* halaman muncul memudar saat dibuka (crossfade) */
+}
+
+body.keluar {                                                               /* class ini ditambahkan script.js saat pindah halaman */
+    opacity: 0;                                                             /* halaman memudar sampai hilang */
+    transition: opacity 250ms ease;                                         /* lama memudar 0,25 detik */
+}
+
+@keyframes masuk {                                                          /* animasi bernama "masuk" (dipakai di body) */
+    from { opacity: 0; }                                                    /* awal animasi: transparan */
+    to { opacity: 1; }                                                      /* akhir animasi: terlihat penuh */
+}
+
+a {                                                                         /* semua link */
+    color: inherit;                                                         /* warna link mengikuti teks sekitarnya */
+    text-decoration: none;                                                  /* hilangkan garis bawah link */
+}
+
+img {                                                                       /* semua gambar */
+    display: block;                                                         /* hilangkan celah kecil di bawah gambar */
+    max-width: 100%;                                                        /* gambar tidak melebihi lebar wadahnya */
+}
+
+h1, h2, h3, p {                                                             /* judul dan paragraf */
+    margin-top: 0;                                                          /* hapus jarak atas bawaan browser */
+}
+
+:focus-visible {                                                            /* saat elemen dipilih memakai keyboard (tombol Tab) */
+    outline: 3px solid var(--warna-biru);                                   /* garis biru penanda elemen terpilih */
+    outline-offset: 2px;                                                    /* jarak garis dari elemen */
+}
+
+.wadah {                                                                    /* wadah konten Tentang Kami */
+    width: min(var(--lebar-konten), calc(100% - 48px));                     /* lebar 975px, atau penuh dikurangi 48px di layar kecil */
+    margin-inline: auto;                                                    /* posisikan di tengah layar */
+}
+
+.judul-seksi {                                                              /* pembungkus label dan judul bagian */
+    text-align: center;                                                     /* tulisan rata tengah */
+}
+
+.judul-seksi h2 {                                                           /* judul bagian (Sejarah Singkat, FAQ) */
+    margin: 6px 0 0;                                                        /* jarak atas 6px dari label */
+    font-family: var(--font-judul);                                         /* pakai font Rakkas */
+    font-weight: 400;                                                       /* ketebalan normal (Rakkas sudah tebal sendiri) */
+    font-size: clamp(28px, 3vw, 38px);                                      /* ukuran menyesuaikan layar, minimal 28px maksimal 38px */
+    line-height: 1.2;                                                       /* jarak antarbaris judul */
+    color: var(--warna-navy);                                               /* warna navy */
+}
+
+/* ============================================================
+   BAGIAN 2: HEADER / NAVIGASI
+   ============================================================ */
+.site-header {                                                              /* header di bagian atas */
+    position: sticky;                                                       /* menempel di atas layar saat di-scroll */
+    top: 0;                                                                 /* menempel tepat di tepi atas */
+    z-index: 100;                                                           /* selalu berada di atas elemen lain */
+    background: var(--warna-krem);                                          /* latar krem */
+    border-bottom: 1px solid rgba(17, 24, 39, 0.08);                        /* garis tipis di bawah header */
+}
+
+/* --- Bayangan header ketika halaman di-scroll --- */
+.site-header.scrolled {
+    box-shadow: 0 4px 16px rgba(17, 24, 39, 0.12); /* Memberikan bayangan lembut di bawah header */
+}
+
+
+.header-inner {                                                             /* pembungkus isi header */
+    display: flex;                                                          /* susun logo dan menu berdampingan */
+    align-items: center;                                                    /* sejajarkan vertikal di tengah */
+    justify-content: space-between;                                         /* logo di kiri, menu di kanan */
+    gap: 24px;                                                              /* jarak minimal logo dan menu */
+    min-height: var(--tinggi-header);                                       /* tinggi header */
+    padding: 0 30px;                                                        /* jarak kiri kanan dari tepi layar */
+}
+
+.brand {                                                                    /* link logo dan nama UKM */
+    display: inline-flex;                                                   /* logo dan tulisan berdampingan */
+    align-items: center;                                                    /* sejajar di tengah */
+    gap: 12px;                                                              /* jarak logo dengan tulisan */
+    flex-shrink: 0;                                                         /* jangan mengecil saat ruang sempit */
+}
+
+.brand-logo {                                                               /* gambar logo di header */
+    width: 56px;                                                            /* lebar logo */
+    height: 64px;                                                           /* tinggi logo */
+    object-fit: contain;                                                    /* logo tidak terpotong atau gepeng */
+}
+
+.brand-text {                                                               /* dua baris tulisan di samping logo */
+    display: flex;                                                          /* susun tulisan */
+    flex-direction: column;                                                 /* tumpuk ke bawah */
+    line-height: 1.3;                                                       /* jarak antarbaris */
+}
+
+.brand-text strong {                                                        /* nama UKM */
+    font-size: 15px;                                                        /* ukuran nama */
+    font-weight: 700;                                                       /* tebal */
+    letter-spacing: 0.2px;                                                  /* jarak tipis antarhuruf */
+}
+
+.brand-text small {                                                         /* keterangan "Unit Kegiatan Mahasiswa" */
+    font-size: 11px;                                                        /* ukuran kecil */
+    color: var(--warna-navy);                                               /* warna navy */
+}
+
+/* --- Bar menu: bentuknya mengikuti desain Figma. Tombol kuning menonjol di atas bar,
+       dan bar punya lekukan melengkung tepat di bawah tombol kuning itu. --- */
+.main-nav {                                                                 /* bar menu navigasi (di desktop) */
+    position: relative;                                                     /* patokan posisi untuk elemen di dalamnya */
+    display: flex;                                                          /* menu berderet ke samping */
+    align-items: center;                                                    /* sejajar vertikal di tengah bar */
+    gap: 0;                                                                 /* tanpa jarak tambahan, jarak diatur padding tiap menu */
+    height: 26px;                                                           /* tinggi bar */
+    margin-top: 20px;                                                       /* turunkan bar agar tombol kuning yang menonjol tetap pas di tengah header */
+    padding: 0 17px;                                                        /* ruang kiri dan kanan di dalam bar */
+    background: var(--warna-slate);                                         /* warna bar abu kebiruan */
+    border: 1px solid var(--warna-navy);                                    /* garis tepi luar tipis berwarna navy */
+    border-radius: 999px;                                                   /* kedua ujung bar membulat penuh */
+    box-shadow: inset 0 0 0 1.5px var(--warna-putih);                       /* garis putih tipis di sisi dalam tepi bar */
+    width: max-content;       /* Lebar mengikuti keseluruhan isi menu */
+    flex-shrink: 0;           /* Mencegah navigasi mengecil */
+}
+
+
+.nav-link {                                                                 /* setiap menu */
+    display: inline-flex;                                                   /* isi menu bisa diatur sejajar */
+    align-items: center;                                                    /* teks di tengah vertikal */
+    height: 22px;                                                           /* tinggi satu menu */
+    padding: 0 12px;                                                        /* ruang kiri kanan teks menu */
+    border-radius: 999px;                                                   /* ujung membulat */
+    color: var(--warna-putih);                                              /* teks putih */
+    font-size: 13px;                                                        /* ukuran teks menu */
+    font-weight: 500;                                                       /* ketebalan sedang */
+    white-space: nowrap;                                                    /* teks tidak turun ke baris baru */
+    transition: background-color var(--durasi-cepat) ease, color var(--durasi-cepat) ease;  /* perubahan warna dibuat halus */
+}
+
+.nav-link:hover {                                                           /* saat menu disorot kursor */
+    background: rgba(255, 255, 255, 0.14);                                  /* latar putih transparan */
+    color: var(--warna-kuning-muda);                                        /* teks menjadi kuning muda */
+}
+
+/* --- Tombol kuning halaman aktif ---
+       ::before = badan kuning tombol, ::after = lekukan krem di bawahnya. --- */
+.nav-link.active {                                                          /* menu halaman yang sedang dibuka (tombol kuning) */
+    position: relative;                                                     /* patokan posisi untuk ::before dan ::after */
+    z-index: 2;                                                             /* berada di atas bar */
+    align-self: flex-start;                                                 /* rata atas bar, bukan di tengah */
+    justify-content: center;                                                /* teks di tengah tombol */
+    width: 133px;                                                           /* lebar tombol sesuai desain */
+    height: 27px;                                                           /* tinggi tombol sesuai desain */
+    margin-top: -20px;                                                      /* naik keluar dari bar, sehingga menonjol ke atas */
+    padding: 0;                                                             /* ruang dalam diatur oleh lebar tetap */
+    border-radius: 8px 8px 15px 15px;                                       /* sudut atas kecil, sudut bawah lebih bulat */
+    color: var(--warna-navy);                                               /* teks navy */
+}
+
+.nav-link.active::before {                                                  /* badan kuning tombol */
+    content: "";                                                            /* elemen kosong penghias (wajib diisi agar tampil) */
+    position: absolute;                                                     /* menutupi seluruh tombol */
+    inset: 0;                                                               /* rapat ke empat sisi tombol */
+    z-index: -1;                                                            /* di belakang tulisan */
+    background: var(--warna-kuning);                                        /* warna kuning */
+    border: 1px solid #6B5E12;                                              /* garis tepi tipis kuning kecokelatan */
+    border-radius: inherit;                                                 /* bentuk sudut sama dengan tombol */
+}
+
+.nav-link.active::after {                                                   /* lekukan bar di bawah tombol kuning */
+    content: "";                                                            /* elemen kosong penghias */
+    position: absolute;                                                     /* posisi bebas terhadap tombol */
+    top: 19px;                                                              /* mulai dari garis atas bar */
+    right: -2px;                                                            /* melebar 3px ke kanan tombol */
+    bottom: -3px;                                                           /* turun 7px di bawah tombol */
+    left: -2px;                                                             /* melebar 5px ke kiri tombol */
+    z-index: -2;                                                            /* di belakang badan kuning */
+    background: var(--warna-krem);                                          /* warna krem sama dengan header, sehingga bar terlihat terpotong */
+    border-radius: 0 0 100px 100px;                                           /* sudut bawah melengkung */
+    box-shadow: 0 0 0 1.5px var(--warna-putih), 0 0 0 2.5px var(--warna-navy);  /* garis navy dan garis putih mengikuti lekukan */
+    clip-path: inset(0 -6px -6px -6px);                                     /* potong garis di sisi atas agar tidak keluar dari bar */
+}
+
+.nav-link.active + .nav-link {                                              /* menu tepat setelah tombol kuning */
+    margin-left: -9px;                                                      /* rapatkan agar jarak sama seperti di desain */
+}
+
+.nav-link.active:hover {                                                    /* saat tombol kuning disorot kursor */
+    background: transparent;                                                /* tidak ada perubahan latar */
+    color: var(--warna-navy);                                               /* tetap navy */
+}
+
+.nav-toggle {                                                               /* tombol hamburger */
+    display: none;                                                          /* disembunyikan di layar besar */
+}
+
+/* ============================================================
+   BAGIAN 3: HERO / BANNER FOTO MASJID
+   Untuk mengganti foto: timpa file images/hero-masjid.jpg
+   (rasio saran 2,87 : 1, misalnya 2732 x 952 piksel, atau ubah nama file di bawah).
+   ============================================================ */
+.hero {                                                                     /* banner besar */
+    display: flex;                                                          /* agar tulisan mudah diletakkan di tengah vertikal */
+    align-items: center;                                                    /* tulisan di tengah secara vertikal */
+    min-height: clamp(300px, 35vw, 640px);                                  /* tinggi mengikuti lebar layar (35vw), minimal 300px maksimal 640px */
+    background-color: var(--warna-navy);                                    /* warna cadangan jika foto gagal dimuat */
+    background-image: url("images/hero-masjid.jpg");                        /* alamat foto latar */
+    background-size: cover;                                                 /* foto memenuhi seluruh banner */
+    background-position: center;                                            /* foto diletakkan di tengah banner */
+    background-repeat: no-repeat;                                           /* foto tidak diulang */
+}
+
+.hero-isi {                                                                 /* pembungkus tulisan hero */
+    padding: 20px 20px 20px 5.8vw;                                          /* jarak dari tepi, kiri mengikuti lebar layar */
+}
+
+.hero-label {                                                               /* label "Politeknik Negeri Jember" */
+    display: inline-block;                                                  /* label selebar tulisannya */
+    margin: 0 0 0.1em;                                                      /* jarak kecil di bawah label */
+    padding: 0.2em 0.7em;                                                   /* ruang di dalam label */
+    background: var(--warna-kuning);                                        /* latar kuning */
+    color: var(--warna-navy);                                               /* teks navy */
+    font-family: var(--font-judul);                                         /* font Rakkas */
+    font-size: clamp(16px, 2.15vw, 34px);                                   /* ukuran mengikuti lebar layar */
+    line-height: 1.2;                                                       /* jarak antarbaris */
+    border-radius: 999px;                                                   /* bentuk kapsul */
+    box-shadow: 3px 4px 0 rgba(17, 24, 39, 0.9);                            /* bayangan navy tegas di kanan bawah */
+}
+
+.hero h1 {                                                                  /* judul "UKM LABBAIK" */
+    margin: 0;                                                              /* tanpa jarak luar */
+    font-family: var(--font-judul);                                         /* font Rakkas */
+    font-weight: 400;                                                       /* ketebalan normal */
+    font-size: clamp(40px, 6.4vw, 112px);                                   /* ukuran sangat besar, mengikuti lebar layar */
+    line-height: 1.05;                                                      /* jarak antarbaris rapat */
+    color: var(--warna-kuning);                                             /* warna kuning */
+    text-shadow: 3px 4px 0 var(--warna-navy), 5px 9px 18px rgba(0, 0, 0, 0.55);  /* bayangan navy tegas ditambah bayangan lembut */
+}
+
+/* ============================================================
+   BAGIAN 4: TENTANG KAMI (SEJARAH SINGKAT)
+   ============================================================ */
+.tentang {                                                                  /* bagian sejarah singkat */
+    padding: 44px 0 0;                                                      /* jarak atas 44px, bawah 0 */
+}
+
+.label-kuning {                                                             /* label kecil "TENTANG KAMI" */
+    display: inline-block;                                                  /* label selebar tulisannya */
+    padding: 3px 14px;                                                      /* ruang di dalam label */
+    background: var(--warna-kuning);                                        /* latar kuning */
+    color: var(--warna-navy);                                               /* teks navy */
+    font-size: 11px;                                                        /* ukuran kecil */
+    font-weight: 700;                                                       /* tebal */
+    letter-spacing: 0.08em;                                                 /* jarak antarhuruf agak renggang */
+    text-transform: uppercase;                                              /* semua huruf menjadi kapital */
+    border-radius: 6px;                                                     /* sudut sedikit membulat */
+}
+
+.teks-sejarah {                                                             /* paragraf sejarah */
+    margin: 38px 0 14px;                                                    /* jarak atas 38px, bawah 14px */
+    text-align: justify;                                                    /* rata kiri dan kanan */
+    font-size: 14px;                                                        /* ukuran teks */
+    line-height: 1.75;                                                      /* jarak antarbaris lega */
+}
+
+.daftar-manfaat {                                                           /* daftar bullet manfaat */
+    margin: 0;                                                              /* tanpa jarak luar */
+    padding-left: 22px;                                                     /* ruang untuk titik bullet */
+    line-height: 1.6;                                                       /* jarak antarbaris */
+}
+
+.bar-visimisi {                                                             /* bar kuning "Visi & Misi" */
+    margin-top: 96px;                                                       /* jarak dari daftar manfaat */
+    padding: 8px 20px 10px;                                                 /* ruang di dalam bar */
+    min-height: 70px;                                                       /* tinggi minimal bar */
+    background: var(--warna-kuning);                                        /* latar kuning */
+    border-radius: 999px;                                                   /* bentuk kapsul panjang */
+    box-shadow: var(--bayangan-ringan);                                     /* bayangan ke kanan bawah */
+    text-align: center;                                                     /* tulisan di tengah */
+}
+
+.bar-visimisi h2 {                                                          /* judul "Visi & Misi" */
+    margin: 0;                                                              /* tanpa jarak luar */
+    font-family: var(--font-judul);                                         /* font Rakkas */
+    font-weight: 400;                                                       /* ketebalan normal */
+    font-size: clamp(24px, 2.6vw, 32px);                                    /* ukuran menyesuaikan layar */
+    line-height: 1.2;                                                       /* jarak antarbaris */
+}
+
+.bar-visimisi p {                                                           /* kalimat pengantar di bar */
+    margin: 0;                                                              /* tanpa jarak luar */
+    font-size: 14px;                                                        /* ukuran teks */
+}
+
+/* ============================================================
+   BAGIAN 5: VISI, MISI, DAN KEUNTUNGAN
+   ============================================================ */
+.visimisi {                                                                 /* bagian kartu visi dan misi */
+    padding-top: 30px;                                                      /* jarak dari bar Visi & Misi */
+}
+
+.wadah-kartu {                                                              /* wadah kartu-kartu */
+    width: min(var(--lebar-kartu), calc(100% - 48px));                      /* lebar 885px, atau penuh dikurangi 48px di layar kecil */
+    margin-inline: auto;                                                    /* posisi di tengah layar */
+}
+
+.kartu {                                                                    /* gaya dasar semua kartu navy */
+    background: var(--warna-navy);                                          /* latar navy */
+    color: var(--warna-putih);                                              /* teks putih */
+    border-radius: var(--radius-kartu);                                     /* sudut membulat */
+    box-shadow: var(--bayangan-kartu);                                      /* bayangan kartu */
+}
+
+.kartu h3 {                                                                 /* judul di dalam kartu */
+    margin: 0 0 8px;                                                        /* jarak bawah 8px */
+    font-family: var(--font-judul);                                         /* font Rakkas */
+    font-weight: 400;                                                       /* ketebalan normal */
+    font-size: 28px;                                                        /* ukuran judul */
+    line-height: 1.2;                                                       /* jarak antarbaris */
+    text-align: center;                                                     /* rata tengah */
+}
+
+.kartu-visi {                                                               /* kartu visi */
+    padding: 14px 32px 20px;                                                /* ruang di dalam kartu */
+}
+
+.kartu-visi p {                                                             /* isi visi */
+    margin: 0;                                                              /* tanpa jarak luar */
+    text-align: justify;                                                    /* rata kiri dan kanan */
+    font-size: 13.5px;                                                      /* ukuran teks */
+    line-height: 1.55;                                                      /* jarak antarbaris */
+}
+
+.grid-misi {                                                                /* pembagi dua kolom (dekorasi dan kartu) */
+    display: grid;                                                          /* susunan kolom */
+    grid-template-columns: 37.6% 62.4%;                                     /* kolom kiri 37,6%, kolom kanan 62,4% (kartu 552px) */
+    margin-top: 30px;                                                       /* jarak dari kartu visi */
+}
+
+.dekorasi {                                                                 /* kolom kiri berisi pil */
+    position: relative;                                                     /* menjadi patokan posisi pil di dalamnya */
+}
+
+.kolom-kartu {                                                              /* kolom kanan berisi kartu */
+    position: relative;                                                     /* agar berada di atas dekorasi */
+    z-index: 1;                                                             /* lapisan di atas pil */
+    display: flex;                                                          /* susun kartu */
+    flex-direction: column;                                                 /* kartu bertumpuk ke bawah */
+    gap: 30px;                                                              /* jarak antarkartu */
+}
+
+.kartu-misi {                                                               /* kartu misi */
+    padding: 12px 24px 22px;                                                /* ruang di dalam kartu */
+}
+
+.daftar-misi {                                                              /* daftar tujuh poin misi */
+    display: flex;                                                          /* susun poin */
+    flex-direction: column;                                                 /* poin bertumpuk ke bawah */
+    gap: 12px;                                                              /* jarak antarpoin */
+    margin: 0;                                                              /* tanpa jarak luar */
+    padding: 0;                                                             /* tanpa ruang dalam bawaan */
+    list-style: none;                                                       /* hilangkan bullet bawaan (diganti ikon) */
+}
+
+.daftar-misi li {                                                           /* satu poin misi */
+    display: flex;                                                          /* ikon dan teks berdampingan */
+    align-items: flex-start;                                                /* rata atas */
+    gap: 12px;                                                              /* jarak ikon dengan teks */
+}
+
+.daftar-misi span {                                                         /* tulisan poin misi */
+    text-align: justify;                                                    /* rata kiri dan kanan */
+    font-size: 13.5px;                                                      /* ukuran teks */
+    line-height: 1.4;                                                       /* jarak antarbaris */
+}
+
+.ikon {                                                                     /* ikon SVG di daftar misi */
+    flex-shrink: 0;                                                         /* ikon tidak mengecil */
+    width: 18px;                                                            /* lebar ikon */
+    height: 18px;                                                           /* tinggi ikon */
+    margin-top: 1px;                                                        /* geser sedikit agar sejajar baris pertama */
+    fill: none;                                                             /* bagian dalam ikon tidak diwarnai */
+    stroke: var(--warna-putih);                                             /* garis ikon berwarna putih */
+    stroke-width: 1.8;                                                      /* ketebalan garis ikon */
+    stroke-linecap: round;                                                  /* ujung garis membulat */
+    stroke-linejoin: round;                                                 /* sudut garis membulat */
+}
+
+.kartu-untung {                                                             /* kartu keuntungan */
+    padding: 22px 24px 26px;                                                /* ruang di dalam kartu */
+}
+
+.kartu-untung h3 {                                                          /* judul kartu keuntungan */
+    margin-bottom: 16px;                                                    /* jarak ke kartu putih */
+    font-size: 24px;                                                        /* ukuran judul */
+    text-align: left;                                                       /* rata kiri */
+}
+
+.item-untung {                                                              /* kartu putih keuntungan */
+    margin-top: 14px;                                                       /* jarak antarkartu putih */
+    padding: 10px 16px 12px;                                                /* ruang di dalam kartu */
+    background: var(--warna-putih);                                         /* latar putih */
+    color: var(--warna-navy);                                               /* teks navy */
+    border: 1px solid var(--warna-kuning-muda);                             /* garis tepi kuning muda */
+    border-radius: 10px;                                                    /* sudut membulat */
+}
+
+.item-untung:first-of-type {                                                /* kartu putih pertama */
+    margin-top: 0;                                                          /* tanpa jarak atas */
+}
+
+.item-untung strong {                                                       /* judul keuntungan */
+    display: block;                                                         /* tampil satu baris penuh */
+    font-size: 14px;                                                        /* ukuran teks */
+    font-weight: 600;                                                       /* agak tebal */
+}
+
+.item-untung p {                                                            /* penjelasan keuntungan */
+    margin: 3px 0 0;                                                        /* jarak atas kecil */
+    color: var(--warna-teks-redup);                                         /* warna abu */
+    font-size: 12px;                                                        /* ukuran kecil */
+}
+
+/* --- Pil dan lingkaran penghias (bergoyang terus-menerus seperti di prototype) --- */
+.pil {                                                                      /* gaya dasar semua pil */
+    position: absolute;                                                     /* posisi bebas di dalam kolom dekorasi */
+    width: 54px;                                                            /* lebar pil */
+    border-radius: 999px;                                                   /* ujung membulat penuh */
+    box-shadow: 4px 5px 6px rgba(17, 24, 39, 0.28);                         /* bayangan di kanan bawah */
+}
+
+.pil-biru {                                                                 /* pil biru */
+    left: 14px;                                                             /* jarak dari tepi kiri kolom */
+    top: 34px;                                                              /* jarak dari atas kolom */
+    height: 443px;                                                          /* tinggi pil */
+    background: var(--warna-biru);                                          /* warna biru */
+    --amplitudo: 25px;                                                      /* jarak goyang ke atas dan ke bawah */
+    animation: goyang 2.6s ease-in-out infinite alternate;                  /* bergoyang 2,6 detik, ulang tanpa henti */
+}
+
+.pil-navy {                                                                 /* pil navy */
+    left: 204px;                                                            /* jarak dari tepi kiri kolom */
+    top: 177px;                                                             /* jarak dari atas kolom */
+    height: 588px;                                                          /* tinggi pil */
+    background: var(--warna-navy);                                          /* warna navy */
+    --amplitudo: 55px;                                                      /* jarak goyang paling besar */
+    animation: goyang 2.8s ease-in-out infinite alternate-reverse;          /* arah goyang berlawanan dengan pil lain */
+}
+
+.grup-kuning {                                                              /* pil kuning beserta lingkarannya (bergoyang bersama) */
+    position: absolute;                                                     /* posisi bebas di dalam kolom dekorasi */
+    left: 109px;                                                            /* jarak dari tepi kiri kolom */
+    top: 227px;                                                             /* jarak dari atas kolom */
+    width: 54px;                                                            /* lebar grup sama dengan pil */
+    --amplitudo: 38px;                                                      /* jarak goyang */
+    animation: goyang 3.1s ease-in-out infinite alternate;                  /* bergoyang 3,1 detik */
+}
+
+.pil-kuning {                                                               /* pil kuning */
+    top: 0;                                                                 /* mulai dari atas grup */
+    left: 0;                                                                /* mulai dari kiri grup */
+    height: 425px;                                                          /* tinggi pil */
+    background: var(--warna-kuning);                                        /* warna kuning */
+}
+
+.bulat {                                                                    /* gaya dasar lingkaran penghias */
+    position: absolute;                                                     /* posisi bebas di dalam grup */
+    border-radius: 50%;                                                     /* bentuk lingkaran */
+    box-shadow: 3px 4px 5px rgba(17, 24, 39, 0.25);                         /* bayangan halus */
+}
+
+.bulat-kuning-muda {                                                        /* lingkaran kuning muda */
+    left: -4px;                                                             /* geser sedikit ke kiri pil */
+    top: -67px;                                                             /* naik di atas pil */
+    width: 32px;                                                            /* lebar lingkaran */
+    height: 32px;                                                           /* tinggi lingkaran */
+    background: var(--warna-kuning-muda);                                   /* warna kuning muda */
+    --amplitudo: 7px;                                                       /* goyang kecil tambahan */
+    animation: goyang 1.9s ease-in-out infinite alternate;                  /* goyang 1,9 detik */
+}
+
+.bulat-titik {                                                              /* titik kuning kecil */
+    left: 20px;                                                             /* posisi dari kiri grup */
+    top: -25px;                                                             /* posisi dari atas grup */
+    width: 13px;                                                            /* lebar titik */
+    height: 13px;                                                           /* tinggi titik */
+    background: var(--warna-kuning);                                        /* warna kuning */
+}
+
+.bulat-biru {                                                               /* lingkaran biru */
+    left: 28px;                                                             /* posisi dari kiri grup */
+    top: -25px;                                                             /* posisi dari atas grup */
+    width: 46px;                                                            /* lebar lingkaran */
+    height: 46px;                                                           /* tinggi lingkaran */
+    background: var(--warna-biru);                                          /* warna biru */
+    --amplitudo: 6px;                                                       /* goyang kecil tambahan */
+    animation: goyang 2.3s ease-in-out infinite alternate-reverse;          /* goyang 2,3 detik, arah berlawanan */
+}
+
+@keyframes goyang {                                                         /* animasi bernama "goyang" dipakai semua pil dan lingkaran */
+    from { transform: translateY(calc(var(--amplitudo) * -1)); }            /* awal: naik sejauh amplitudo */
+    to { transform: translateY(var(--amplitudo)); }                         /* akhir: turun sejauh amplitudo */
+}
+
+/* ============================================================
+   BAGIAN 6: FAQ
+   ============================================================ */
+.faq {                                                                      /* bagian FAQ */
+    position: relative;                                                     /* agar bisa diberi urutan lapisan */
+    z-index: 1;                                                             /* berada di atas pil dekorasi */
+    padding: 76px 0 48px;                                                   /* jarak atas 76px, bawah 48px */
+}
+
+.faq .judul-seksi p {                                                       /* kalimat di bawah judul FAQ */
+    margin: 4px 0 0;                                                        /* jarak atas kecil */
+    font-size: 14px;                                                        /* ukuran teks */
+}
+
+.faq-daftar {                                                               /* pembungkus lima pertanyaan */
+    display: flex;                                                          /* susun pertanyaan */
+    flex-direction: column;                                                 /* bertumpuk ke bawah */
+    gap: 4px;                                                               /* jarak antarpertanyaan */
+    width: min(var(--lebar-faq), calc(100% - 48px));                        /* lebar 880px, atau penuh dikurangi 48px */
+    margin: 34px auto 0;                                                    /* jarak atas 34px, posisi tengah */
+}
+
+.faq-item {                                                                 /* satu kartu pertanyaan */
+    overflow: hidden;                                                       /* isi yang keluar kartu disembunyikan */
+    background: var(--warna-putih);                                         /* latar putih */
+    border: 1px solid var(--warna-kuning-muda);                             /* garis tepi kuning muda */
+    border-radius: var(--radius-kartu);                                     /* sudut membulat */
+    box-shadow: var(--bayangan-ringan);                                     /* bayangan ke kanan bawah */
+}
+
+.faq-pertanyaan {                                                           /* tombol pertanyaan */
+    display: flex;                                                          /* teks dan panah berdampingan */
+    align-items: center;                                                    /* sejajar di tengah */
+    justify-content: space-between;                                         /* teks di kiri, panah di kanan */
+    gap: 16px;                                                              /* jarak minimal teks dan panah */
+    width: 100%;                                                            /* selebar kartu */
+    min-height: 64px;                                                       /* tinggi minimal */
+    padding: 0 28px;                                                        /* ruang kiri kanan */
+    background: transparent;                                                /* tanpa latar bawaan tombol */
+    border: 0;                                                              /* tanpa garis bawaan tombol */
+    color: var(--warna-navy);                                               /* warna teks */
+    font-family: inherit;                                                   /* font mengikuti halaman */
+    font-size: 15px;                                                        /* ukuran pertanyaan */
+    font-weight: 600;                                                       /* agak tebal */
+    text-align: left;                                                       /* rata kiri */
+    cursor: pointer;                                                        /* kursor berubah jadi tangan */
+    transition: background-color var(--durasi-cepat) ease;                  /* perubahan warna halus */
+}
+
+.faq-pertanyaan:hover {                                                     /* saat disorot kursor */
+    background: rgba(250, 234, 125, 0.14);                                  /* latar kuning sangat tipis */
+}
+
+.faq-panah {                                                                /* ikon panah */
+    flex-shrink: 0;                                                         /* tidak mengecil */
+    width: 22px;                                                            /* lebar ikon */
+    height: 22px;                                                           /* tinggi ikon */
+    fill: none;                                                             /* bagian dalam tidak diwarnai */
+    stroke: var(--warna-navy);                                              /* garis navy */
+    stroke-width: 2.8;                                                      /* garis tebal */
+    stroke-linecap: round;                                                  /* ujung membulat */
+    stroke-linejoin: round;                                                 /* sudut membulat */
+    transition: transform var(--durasi-faq) ease;                           /* putaran panah dibuat halus */
+}
+
+.faq-item.open .faq-panah {                                                 /* panah saat pertanyaan terbuka */
+    transform: rotate(180deg);                                              /* panah berputar menghadap ke atas */
+}
+
+.faq-jawaban {                                                              /* area jawaban */
+    display: grid;                                                          /* memakai grid agar tinggi bisa dianimasikan */
+    grid-template-rows: 0fr;                                                /* tinggi 0 saat tertutup */
+    visibility: hidden;                                                     /* tidak bisa disentuh keyboard saat tertutup */
+    transition: grid-template-rows var(--durasi-faq) ease, visibility 0s linear var(--durasi-faq);  /* membuka dan menutup halus */
+}
+
+.faq-item.open .faq-jawaban {                                               /* area jawaban saat terbuka */
+    grid-template-rows: 1fr;                                                /* tinggi penuh sesuai isi */
+    visibility: visible;                                                    /* terlihat */
+    transition-delay: 0s;                                                   /* langsung terbuka tanpa menunggu */
+}
+
+.faq-jawaban-luar {                                                         /* pembungkus yang menyembunyikan isi */
+    min-height: 0;                                                          /* boleh mengecil sampai 0 */
+    overflow: hidden;                                                       /* isi yang keluar disembunyikan */
+}
+
+.faq-jawaban-isi {                                                          /* kotak isi jawaban */
+    min-height: 170px;                                                      /* tinggi minimal seperti di desain (ada ruang kosong) */
+    padding: 18px 28px 24px;                                                /* ruang di dalam kotak */
+    border-top: 1px solid var(--warna-abu);                                 /* garis tipis pemisah dari pertanyaan */
+}
+
+.faq-jawaban-isi p {                                                        /* teks jawaban */
+    margin: 0;                                                              /* tanpa jarak luar */
+    font-size: 14px;                                                        /* ukuran teks */
+    line-height: 1.7;                                                       /* jarak antarbaris */
+}
+
+/* ============================================================
+   BAGIAN 7: FOOTER
+   ============================================================ */
+.site-footer {                                                              /* footer */
+    background: var(--warna-navy);                                          /* latar navy */
+    color: var(--warna-putih);                                              /* teks putih */
+}
+
+.footer-utama {                                                             /* pembungkus tiga kolom footer */
+    display: grid;                                                          /* susunan tiga kolom */
+    grid-template-columns: 1.6fr 1fr 1.9fr;                                 /* lebar kolom: identitas, navigasi, sosial */
+    gap: 40px;                                                              /* jarak antarkolom */
+    width: min(var(--lebar-footer), calc(100% - 48px));                     /* lebar maksimal 1140px */
+    margin-inline: auto;                                                    /* posisi tengah */
+    padding: 56px 26px 60px;                                                /* ruang atas, samping, bawah */
+}
+
+.footer-kolom h2 {                                                          /* judul kolom (NAVIGASI, IKUTI KAMI) */
+    margin: 0 0 16px;                                                       /* jarak bawah 16px */
+    font-size: 13px;                                                        /* ukuran judul */
+    font-weight: 600;                                                       /* agak tebal */
+    letter-spacing: 0.06em;                                                 /* jarak antarhuruf agak renggang */
+}
+
+.footer-brand {                                                             /* logo dan nama di footer */
+    display: inline-flex;                                                   /* berdampingan */
+    align-items: center;                                                    /* sejajar di tengah */
+    gap: 10px;                                                              /* jarak logo dengan tulisan */
+    margin-bottom: 16px;                                                    /* jarak ke bagian alamat */
+}
+
+.footer-brand img {                                                         /* logo footer */
+    width: 40px;                                                            /* lebar logo */
+    height: 46px;                                                           /* tinggi logo */
+    object-fit: contain;                                                    /* logo tidak terpotong */
+}
+
+.footer-brand span {                                                        /* pembungkus nama dan slogan */
+    display: flex;                                                          /* susun tulisan */
+    flex-direction: column;                                                 /* bertumpuk ke bawah */
+    line-height: 1.3;                                                       /* jarak antarbaris */
+}
+
+.footer-brand strong {                                                      /* nama UKM di footer */
+    font-size: 14px;                                                        /* ukuran nama */
+    font-weight: 700;                                                       /* tebal */
+}
+
+.footer-brand small {                                                       /* slogan */
+    color: var(--warna-teks-footer);                                        /* warna abu terang */
+    font-size: 10.5px;                                                      /* ukuran kecil */
+}
+
+.footer-alamat-judul {                                                      /* judul "Alamat" */
+    display: flex;                                                          /* ikon dan tulisan berdampingan */
+    align-items: center;                                                    /* sejajar di tengah */
+    gap: 6px;                                                               /* jarak ikon dengan tulisan */
+    margin-bottom: 14px !important;                                         /* jarak bawah (!important agar menang dari aturan umum) */
+    letter-spacing: 0 !important;                                           /* tanpa jarak antarhuruf tambahan */
+}
+
+.ikon-pin {                                                                 /* ikon lokasi */
+    width: 16px;                                                            /* lebar ikon */
+    height: 16px;                                                           /* tinggi ikon */
+    fill: none;                                                             /* tidak diwarnai */
+    stroke: var(--warna-hijau);                                             /* garis hijau tua */
+    stroke-width: 2.2;                                                      /* ketebalan garis */
+    stroke-linecap: round;                                                  /* ujung membulat */
+    stroke-linejoin: round;                                                 /* sudut membulat */
+}
+
+.footer-identitas address {                                                 /* teks alamat */
+    color: var(--warna-teks-footer);                                        /* warna abu terang */
+    font-size: 13px;                                                        /* ukuran teks */
+    font-style: normal;                                                     /* tidak miring (bawaan tag address miring) */
+    line-height: 1.6;                                                       /* jarak antarbaris */
+}
+
+.footer-navigasi {                                                          /* kolom navigasi */
+    display: flex;                                                          /* susun link */
+    flex-direction: column;                                                 /* bertumpuk ke bawah */
+    align-items: flex-start;                                                /* rata kiri */
+}
+
+.footer-navigasi a {                                                        /* link di kolom navigasi */
+    margin-bottom: 11px;                                                    /* jarak antarlink */
+    color: var(--warna-teks-footer);                                        /* warna abu terang */
+    font-size: 13px;                                                        /* ukuran teks */
+    transition: color var(--durasi-cepat) ease;                             /* perubahan warna halus */
+}
+
+.footer-navigasi a:hover {                                                  /* saat link disorot kursor */
+    color: var(--warna-kuning-muda);                                        /* berubah menjadi kuning muda */
+}
+
+.sosial-grid {                                                              /* susunan kontak media sosial */
+    display: grid;                                                          /* susunan kolom dan baris */
+    grid-auto-flow: column;                                                 /* isi mengalir ke bawah dulu, baru ke kanan */
+    grid-template-rows: repeat(2, auto);                                    /* dua baris */
+    grid-template-columns: repeat(2, minmax(0, 1fr));                       /* dua kolom sama lebar */
+    gap: 18px 24px;                                                         /* jarak baris 18px, kolom 24px */
+}
+
+.sosial-item {                                                              /* satu kontak */
+    display: flex;                                                          /* ikon dan teks berdampingan */
+    align-items: center;                                                    /* sejajar di tengah */
+    gap: 12px;                                                              /* jarak ikon dengan teks */
+    min-width: 0;                                                           /* agar teks panjang bisa dipotong */
+}
+
+.sosial-ikon {                                                              /* kotak ikon kontak */
+    display: inline-flex;                                                   /* ikon di tengah kotak */
+    align-items: center;                                                    /* tengah vertikal */
+    justify-content: center;                                                /* tengah horizontal */
+    flex-shrink: 0;                                                         /* kotak tidak mengecil */
+    width: 36px;                                                            /* lebar kotak */
+    height: 36px;                                                           /* tinggi kotak */
+    border-radius: 8px;                                                     /* sudut membulat */
+    border: 1px solid currentColor;                                         /* garis tepi sewarna ikon */
+}
+
+.sosial-ikon svg {                                                          /* gambar ikon di dalam kotak */
+    width: 18px;                                                            /* lebar ikon */
+    height: 18px;                                                           /* tinggi ikon */
+    fill: none;                                                             /* tidak diwarnai */
+    stroke: currentColor;                                                   /* garis mengikuti warna kotak */
+    stroke-width: 2;                                                        /* ketebalan garis */
+    stroke-linecap: round;                                                  /* ujung membulat */
+    stroke-linejoin: round;                                                 /* sudut membulat */
+}
+
+.sosial-ikon.ig { color: var(--ig); background: var(--ig-latar); border-color: rgba(225, 48, 108, 0.35); }  /* kotak Instagram: warna ikon, latar, garis tepi */
+.sosial-ikon.wa { color: var(--wa); background: var(--wa-latar); border-color: rgba(37, 211, 102, 0.35); }  /* kotak WhatsApp: warna ikon, latar, garis tepi */
+.sosial-ikon.yt { color: var(--yt); background: var(--yt-latar); border-color: rgba(239, 68, 68, 0.35); }  /* kotak YouTube: warna ikon, latar, garis tepi */
+.sosial-ikon.em { color: var(--em); background: var(--em-latar); border-color: rgba(59, 130, 246, 0.35); }  /* kotak email: warna ikon, latar, garis tepi */
+
+.sosial-teks {                                                              /* dua baris teks di samping ikon */
+    display: flex;                                                          /* susun teks */
+    flex-direction: column;                                                 /* bertumpuk ke bawah */
+    min-width: 0;                                                           /* agar teks panjang bisa dipotong */
+    line-height: 1.35;                                                      /* jarak antarbaris */
+}
+
+.sosial-teks strong {                                                       /* nama media sosial */
+    font-size: 12.5px;                                                      /* ukuran teks */
+    font-weight: 600;                                                       /* agak tebal */
+    transition: color var(--durasi-cepat) ease;                             /* perubahan warna halus */
+}
+
+.sosial-teks small {                                                        /* akun atau nomor kontak */
+    overflow: hidden;                                                       /* teks yang kepanjangan disembunyikan */
+    text-overflow: ellipsis;                                                /* diganti tanda titik tiga (...) */
+    white-space: nowrap;                                                    /* tidak turun ke baris baru */
+    color: var(--warna-teks-footer);                                        /* warna abu terang */
+    font-size: 11.5px;                                                      /* ukuran kecil */
+}
+
+.sosial-item:hover strong {                                                 /* saat kontak disorot kursor */
+    color: var(--warna-kuning-muda);                                        /* nama berubah menjadi kuning muda */
+}
+
+.footer-bawah {                                                             /* baris copyright paling bawah */
+    background: var(--warna-navy-gelap);                                    /* latar lebih gelap */
+}
+
+.footer-bawah-isi {                                                         /* isi baris copyright */
+    display: flex;                                                          /* dua tulisan berdampingan */
+    align-items: center;                                                    /* sejajar di tengah */
+    justify-content: space-between;                                         /* satu di kiri, satu di kanan */
+    gap: 16px;                                                              /* jarak minimal antartulisan */
+    width: min(var(--lebar-footer), calc(100% - 48px));                     /* lebar maksimal 1140px */
+    min-height: 52px;                                                       /* tinggi baris */
+    margin-inline: auto;                                                    /* posisi tengah */
+    color: var(--warna-teks-footer);                                        /* warna abu terang */
+    font-size: 12px;                                                        /* ukuran teks */
+}
+
+.footer-bawah-isi strong {                                                  /* tulisan "UKM Labbaik" di copyright */
+    color: var(--warna-putih);                                              /* warna putih */
+}
+
+/* ============================================================
+   BAGIAN 8: TAMPILAN TABLET (LEBAR LAYAR 900px KE BAWAH)
+   Menu berubah menjadi tombol hamburger.
+   ============================================================ */
+@media (max-width: 900px) {                                                 /* aturan di bawah ini aktif jika layar maksimal 900px */
+
+    .header-inner {                                                         /* isi header di tablet */
+        padding: 0 20px;                                                    /* jarak tepi lebih kecil */
+    }
+
+    .nav-toggle {                                                           /* tombol hamburger */
+        display: inline-flex;                                               /* tampilkan tombol */
+        flex-direction: column;                                             /* tiga garis bertumpuk */
+        justify-content: center;                                            /* garis di tengah tombol */
+        gap: 5px;                                                           /* jarak antargaris */
+        width: 44px;                                                        /* lebar tombol */
+        height: 44px;                                                       /* tinggi tombol */
+        padding: 0 10px;                                                    /* ruang kiri kanan */
+        background: var(--warna-slate);                                     /* latar abu kebiruan */
+        border: 2px solid var(--warna-navy);                                /* garis tepi navy */
+        border-radius: 12px;                                                /* sudut membulat */
+        cursor: pointer;                                                    /* kursor tangan */
+    }
+
+    .nav-toggle span {                                                      /* satu garis di tombol */
+        display: block;                                                     /* tampil sebagai balok */
+        height: 2px;                                                        /* tebal garis */
+        background: var(--warna-putih);                                     /* warna putih */
+        border-radius: 2px;                                                 /* ujung membulat */
+        transition: transform var(--durasi-cepat) ease, opacity var(--durasi-cepat) ease;  /* perubahan halus */
+    }
+
+    .menu-terbuka .nav-toggle span:nth-child(1) { transform: translateY(7px) rotate(45deg); }  /* saat menu terbuka, garis 1 menjadi huruf X */
+    .menu-terbuka .nav-toggle span:nth-child(2) { opacity: 0; }             /* saat menu terbuka, garis 2 menghilang */
+    .menu-terbuka .nav-toggle span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }  /* saat menu terbuka, garis 3 menjadi huruf X */
+
+    .main-nav {                                                             /* menu menjadi daftar turun di bawah header */
+        position: absolute;                                                 /* melayang di bawah header */
+        top: 100%;                                                          /* tepat di bawah header */
+        left: 20px;                                                         /* jarak dari tepi kiri */
+        right: 20px;                                                        /* jarak dari tepi kanan */
+        z-index: 99;                                                        /* di atas isi halaman */
+        flex-direction: column;                                             /* menu bertumpuk ke bawah */
+        align-items: stretch;                                               /* menu selebar daftar */
+        gap: 4px;                                                           /* jarak antarmenu */
+        height: auto;                                                       /* tinggi mengikuti isi */
+        margin-top: 0;                                                      /* batalkan jarak atas versi desktop */
+        padding: 10px;                                                      /* ruang di dalam daftar */
+        border-radius: 20px;                                                /* sudut membulat */
+        opacity: 0;                                                         /* tersembunyi (transparan) */
+        visibility: hidden;                                                 /* tidak bisa diklik saat tersembunyi */
+        transform: translateY(-8px);                                        /* posisi sedikit naik sebelum muncul */
+        transition: opacity var(--durasi-cepat) ease, transform var(--durasi-cepat) ease, visibility 0s linear var(--durasi-cepat);  /* muncul halus */
+    }
+
+    .menu-terbuka .main-nav {                                               /* menu saat tombol hamburger ditekan */
+        opacity: 1;                                                         /* terlihat */
+        visibility: visible;                                                /* bisa diklik */
+        transform: translateY(0);                                           /* turun ke posisi akhir */
+        transition-delay: 0s;                                               /* langsung muncul */
+    }
+
+    .nav-link {                                                             /* menu di tablet dan HP */
+        height: 40px;                                                       /* lebih tinggi agar mudah disentuh */
+        padding: 0 16px;                                                    /* ruang kiri kanan */
+        font-size: 14px;                                                    /* ukuran teks */
+    }
+
+    .nav-link.active {                                                      /* menu aktif di tablet dan HP (menjadi baris kuning di dalam daftar) */
+        align-self: stretch;                                                /* selebar daftar */
+        justify-content: flex-start;                                        /* teks rata kiri */
+        width: auto;                                                        /* lebar mengikuti daftar */
+        height: 40px;                                                       /* sama dengan menu lain */
+        margin-top: 0;                                                      /* tidak naik keluar dari daftar */
+        padding: 0 16px;                                                    /* ruang kiri kanan */
+        border-radius: 999px;                                               /* ujung membulat */
+    }
+
+    .nav-link.active::after {                                               /* lekukan bar tidak diperlukan di daftar */
+        display: none;                                                      /* sembunyikan */
+    }
+
+    .nav-link.active + .nav-link {                                          /* menu setelah menu aktif */
+        margin-left: 0;                                                     /* batalkan penarikan ke kiri versi desktop */
+    }
+
+    .hero-isi {                                                             /* tulisan hero di tablet */
+        padding-left: 7vw;                                                  /* jarak kiri sedikit lebih besar */
+    }
+
+    .grid-misi {                                                            /* susunan misi di tablet */
+        grid-template-columns: 1fr;                                         /* menjadi satu kolom */
+    }
+
+    .dekorasi {                                                             /* pil penghias di tablet */
+        display: none;                                                      /* disembunyikan agar layout tidak berantakan */
+    }
+
+    .footer-utama {                                                         /* footer di tablet */
+        grid-template-columns: 1fr 1fr;                                     /* menjadi dua kolom */
+    }
+
+    .footer-sosial {                                                        /* kolom sosial di tablet */
+        grid-column: 1 / -1;                                                /* memanjang selebar dua kolom */
+    }
+}
+
+/* ============================================================
+   BAGIAN 9: TAMPILAN HP (LEBAR LAYAR 600px KE BAWAH)
+   ============================================================ */
+@media (max-width: 600px) {                                                 /* aturan di bawah ini aktif jika layar maksimal 600px */
+
+    .header-inner {                                                         /* isi header di HP */
+        padding: 0 16px;                                                    /* jarak tepi lebih kecil */
+    }
+
+    .main-nav {                                                             /* daftar menu di HP */
+        left: 16px;                                                         /* jarak dari tepi kiri */
+        right: 16px;                                                        /* jarak dari tepi kanan */
+    }
+
+    .brand-logo {                                                           /* logo di HP */
+        width: 44px;                                                        /* lebih kecil */
+        height: 50px;                                                       /* lebih kecil */
+    }
+
+    .brand-text strong {                                                    /* nama UKM di HP */
+        font-size: 13px;                                                    /* lebih kecil */
+    }
+
+    .brand-text small {                                                     /* keterangan di HP */
+        font-size: 10px;                                                    /* lebih kecil */
+    }
+
+    .hero {                                                                 /* banner di HP */
+        min-height: 300px;                                                  /* tinggi tetap 300px */
+        background-image: linear-gradient(rgba(17, 24, 39, 0.5), rgba(17, 24, 39, 0.5)), url("images/hero-masjid.jpg");  /* lapisan gelap di atas foto agar tulisan tetap terbaca di HP */
+        background-position: 72% center;                                    /* geser foto agar kubah tetap terlihat */
+    }
+
+    .hero-isi {                                                             /* tulisan hero di HP */
+        padding-left: 20px;                                                 /* jarak kiri 20px */
+    }
+
+    .tentang {                                                              /* bagian tentang kami di HP */
+        padding-top: 32px;                                                  /* jarak atas lebih kecil */
+    }
+
+    .teks-sejarah {                                                         /* paragraf sejarah di HP */
+        margin-top: 26px;                                                   /* jarak atas lebih kecil */
+        text-align: left;                                                   /* rata kiri agar tidak renggang di layar sempit */
+    }
+
+    .bar-visimisi {                                                         /* bar Visi & Misi di HP */
+        margin-top: 56px;                                                   /* jarak atas lebih kecil */
+        border-radius: 36px;                                                /* sudut tetap membulat */
+    }
+
+    .kartu h3 {                                                             /* judul kartu di HP */
+        font-size: 24px;                                                    /* lebih kecil */
+    }
+
+    .kartu-visi {                                                           /* kartu visi di HP */
+        padding: 14px 20px 18px;                                            /* ruang dalam lebih kecil */
+    }
+
+    .kartu-visi p, .daftar-misi span {                                      /* teks visi dan misi di HP */
+        text-align: left;                                                   /* rata kiri */
+    }
+
+    .kartu-misi {                                                           /* kartu misi di HP */
+        padding: 14px 18px 20px;                                            /* ruang dalam lebih kecil */
+    }
+
+    .kartu-untung {                                                         /* kartu keuntungan di HP */
+        padding: 18px 16px 22px;                                            /* ruang dalam lebih kecil */
+    }
+
+    .kartu-untung h3 {                                                      /* judul keuntungan di HP */
+        font-size: 21px;                                                    /* lebih kecil */
+    }
+
+    .faq {                                                                  /* bagian FAQ di HP */
+        padding-top: 56px;                                                  /* jarak atas lebih kecil */
+    }
+
+    .faq-pertanyaan {                                                       /* tombol pertanyaan di HP */
+        padding: 14px 18px;                                                 /* ruang dalam lebih kecil */
+        font-size: 14px;                                                    /* ukuran teks lebih kecil */
+    }
+
+    .faq-jawaban-isi {                                                      /* isi jawaban di HP */
+        min-height: 90px;                                                   /* tinggi minimal lebih rendah */
+        padding: 16px 18px 20px;                                            /* ruang dalam lebih kecil */
+    }
+
+    .footer-utama {                                                         /* footer di HP */
+        grid-template-columns: 1fr;                                         /* menjadi satu kolom */
+        gap: 32px;                                                          /* jarak antarkolom */
+        padding: 40px 8px 44px;                                             /* ruang atas, samping, bawah */
+    }
+
+    .sosial-grid {                                                          /* kontak sosial di HP */
+        grid-auto-flow: row;                                                /* mengalir ke bawah per baris */
+        grid-template-columns: 1fr;                                         /* satu kolom */
+        grid-template-rows: none;                                           /* baris mengikuti isi */
+    }
+
+    .footer-bawah-isi {                                                     /* baris copyright di HP */
+        flex-direction: column;                                             /* dua tulisan bertumpuk */
+        justify-content: center;                                            /* di tengah */
+        gap: 4px;                                                           /* jarak kecil */
+        padding: 12px 0;                                                    /* ruang atas bawah */
+        text-align: center;                                                 /* rata tengah */
+    }
+}
+
+/* ============================================================
+   BAGIAN 10: PREFERENSI GERAK
+   Bagi pengguna yang mematikan animasi di pengaturan perangkatnya.
+   ============================================================ */
+@media (prefers-reduced-motion: reduce) {                                   /* aktif jika pengguna meminta animasi dikurangi */
+    *, *::before, *::after {                                                /* berlaku untuk semua elemen */
+        animation: none !important;                                         /* matikan semua animasi */
+        transition: none !important;                                        /* matikan semua efek perpindahan */
+        scroll-behavior: auto !important;                                   /* gulir langsung tanpa efek halus */
+    }
+}

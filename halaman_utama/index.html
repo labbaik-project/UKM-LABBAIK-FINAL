@@ -1,0 +1,349 @@
+<!DOCTYPE html>                                                             <!-- menandakan bahwa file ini adalah dokumen HTML5 -->
+<html lang="id">                                                            <!-- pembuka dokumen, lang="id" artinya bahasa halaman adalah Indonesia -->
+<head>                                                                      <!-- bagian kepala: info halaman yang tidak tampil langsung di layar -->
+    <meta charset="UTF-8">                                                  <!-- memakai UTF-8 agar huruf dan simbol (misal ©, ♥) tampil benar -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">  <!-- membuat halaman menyesuaikan lebar layar HP dan tablet (responsive) -->
+    <meta name="description" content="Website resmi UKM LABBAIK, Unit Kerohanian Islam Politeknik Negeri Jember.">  <!-- deskripsi singkat yang dibaca mesin pencari seperti Google -->
+    <title>Halaman Utama - UKM LABBAIK</title>                              <!-- tulisan yang tampil di tab browser -->
+
+    <!-- ============================================================
+         PEMANGGILAN FONT (dari Google Fonts, butuh internet)
+         Rakkas dipakai untuk judul, Inter dipakai untuk teks biasa.
+         ============================================================ -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">             <!-- mempercepat koneksi ke server Google Fonts -->
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>    <!-- mempercepat pengunduhan file font -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Rakkas&display=swap" rel="stylesheet">  <!-- mengunduh font Inter (4 ketebalan) dan Rakkas -->
+
+    <!-- ============================================================
+         PEMANGGILAN CSS
+         File style.css mengatur warna, ukuran, posisi, dan animasi.
+         ============================================================ -->
+    <link rel="stylesheet" href="style.css">                                <!-- menghubungkan halaman ini dengan file CSS -->
+
+    <link rel="icon" href="images/logo-labbaik.png" type="image/png">       <!-- ikon kecil di tab browser, memakai logo UKM -->
+</head>                                                                     <!-- akhir bagian kepala -->
+<body>                                                                      <!-- bagian isi: semua yang tampil di layar -->
+
+    <!-- ============================================================
+         BAGIAN 1: HEADER / NAVIGASI
+         Header menempel di atas layar (sticky) saat halaman di-scroll.
+         Untuk mengganti logo, ubah alamat gambar pada src.
+         ============================================================ -->
+    <header class="site-header" id="top">                                   <!-- wadah header, id="top" menandai posisi paling atas halaman -->
+        <div class="header-inner">                                          <!-- pembungkus isi header agar logo dan menu sejajar -->
+            <a class="brand" href="index.html" data-home-link aria-label="UKM LABBAIK - Halaman Utama">  <!-- link logo, jika diklik kembali ke Halaman Utama -->
+                <img class="brand-logo" src="images/logo-labbaik.png" alt="Logo UKM LABBAIK">  <!-- gambar logo UKM, alt dibaca pembaca layar -->
+                <span class="brand-text">                                   <!-- pembungkus dua baris tulisan di samping logo -->
+                    <strong>UKM LABBAIK</strong>                            <!-- nama organisasi, ditebalkan -->
+                    <small>Unit Kegiatan Mahasiswa</small>                  <!-- keterangan kecil di bawah nama -->
+                </span>                                                     <!-- akhir pembungkus tulisan -->
+            </a>                                                            <!-- akhir link logo -->
+
+            <button class="nav-toggle" id="nav-toggle" type="button" aria-label="Buka menu" aria-expanded="false" aria-controls="main-nav">  <!-- tombol garis tiga (hamburger), hanya tampil di HP dan tablet -->
+                <span></span>                                               <!-- garis pertama tombol -->
+                <span></span>                                               <!-- garis kedua tombol -->
+                <span></span>                                               <!-- garis ketiga tombol -->
+            </button>                                                       <!-- akhir tombol menu -->
+
+            <nav class="main-nav" id="main-nav" aria-label="Navigasi utama">  <!-- wadah menu berbentuk kapsul -->
+                <!-- Halaman yang sedang dibuka diberi class "active" (tombol kuning). -->
+                <a class="nav-link active" href="index.html" aria-current="page" data-home-link>Halaman Utama</a>  <!-- menu halaman ini, sedang aktif -->
+                <a class="nav-link" href="../halaman_struktur_organisasi/halaman_struktur_organisasi.html">Struktur Organisasi</a>  <!-- menuju file struktur-organisasi.html -->
+                <a class="nav-link" href="../halaman_infaq/halaman_infaq.html">Keuangan</a>       <!-- menuju file keuangan.html -->
+                <a class="nav-link" href="../halaman_kompetisi/halaman_kompetisi.html">Kompetisi</a>     <!-- menuju file kompetisi.html -->
+                <a class="nav-link" href="../galeri/halaman_galeri(1).html">Galeri</a>           <!-- menuju file galeri.html -->
+                <a class="nav-link" href="../halaman_aspirasi/halaman_aspirasi.html">Aspirasi</a>       <!-- menuju file aspirasi.html -->
+            </nav>                                                          <!-- akhir menu -->
+        </div>                                                              <!-- akhir pembungkus isi header -->
+    </header>                                                               <!-- akhir header -->
+
+    <main>                                                                  <!-- isi utama halaman (di antara header dan footer) -->
+
+        <!-- ========================================================
+             BAGIAN 2: HERO / BANNER FOTO MASJID
+             Foto latar diatur di style.css (bagian HERO).
+             Untuk mengganti foto, timpa file images/hero-masjid.jpg.
+             ======================================================== -->
+        <section class="hero" aria-labelledby="judul-hero">                 <!-- bagian banner besar di bagian atas -->
+            <div class="hero-isi">                                          <!-- pembungkus tulisan di atas foto -->
+                <p class="hero-label">Politeknik Negeri Jember</p>          <!-- label kuning di atas judul -->
+                <h1 id="judul-hero">UKM LABBAIK</h1>                        <!-- judul utama halaman (hanya boleh ada satu h1) -->
+            </div>                                                          <!-- akhir pembungkus tulisan hero -->
+        </section>                                                          <!-- akhir hero -->
+
+        <!-- ========================================================
+             BAGIAN 3: TENTANG KAMI (SEJARAH SINGKAT)
+             ======================================================== -->
+        <section class="tentang" aria-labelledby="judul-tentang">           <!-- bagian sejarah singkat UKM -->
+            <div class="wadah">                                             <!-- wadah konten selebar 975px di tengah layar -->
+                <div class="judul-seksi">                                   <!-- pembungkus label dan judul bagian -->
+                    <span class="label-kuning">Tentang Kami</span>          <!-- label kecil berwarna kuning -->
+                    <h2 id="judul-tentang">Sejarah Singkat</h2>             <!-- judul bagian -->
+                </div>                                                      <!-- akhir pembungkus judul -->
+
+                <p class="teks-sejarah">UKM labbaik merupakan Lembaga Aktivis Islam Kampus atau Unit Kerohanian Islam yang menjadi satu-satunya UKM Kerohanian Islam di Kampus Politeknik Negeri Jember. UKM labbaik lahir atas sebuah keinginan yang mulia. Sebuah niat untuk membentuk ladang aktualisasi keislaman. Banyak manfaat yang dapat kita ambil jika bergabung dengan ukm labbaik diantaranya :</p>  <!-- paragraf sejarah, tulisan bisa diganti langsung di sini -->
+                <ul class="daftar-manfaat">                                 <!-- daftar bertitik (bullet) manfaat bergabung -->
+                    <li>Menambah wawasan keislaman</li>                     <!-- poin manfaat pertama -->
+                    <li>Menambah saudara seiman</li>                        <!-- poin manfaat kedua -->
+                    <li>Softskill dan hardskill semakin terlatih</li>       <!-- poin manfaat ketiga -->
+                </ul>                                                       <!-- akhir daftar manfaat -->
+
+                <!-- BAGIAN 3A: BAR KUNING VISI & MISI -->
+                <div class="bar-visimisi">                                  <!-- bar kuning berbentuk kapsul panjang -->
+                    <h2>Visi &amp; Misi</h2>                                <!-- judul bar, &amp; adalah kode untuk tanda & -->
+                    <p>Visi Misi dari UKM Labbaik yaitu sebagai berikut:</p>  <!-- kalimat pengantar di bawah judul -->
+                </div>                                                      <!-- akhir bar kuning -->
+            </div>                                                          <!-- akhir wadah konten -->
+        </section>                                                          <!-- akhir bagian tentang kami -->
+
+        <!-- ========================================================
+             BAGIAN 4: VISI, MISI, DAN KEUNTUNGAN
+             Kartu navy dengan tiga pil berwarna yang bergoyang di sebelah kiri.
+             ======================================================== -->
+        <section class="visimisi" aria-label="Visi, misi, dan keuntungan">  <!-- bagian kartu visi, misi, dan keuntungan -->
+            <div class="wadah-kartu">                                       <!-- wadah selebar 885px yang berisi semua kartu -->
+
+                <!-- BAGIAN 4A: KARTU VISI -->
+                <article class="kartu kartu-visi">                          <!-- kartu navy untuk visi -->
+                    <h3>Visi</h3>                                           <!-- judul kartu visi -->
+                    <p>Menjadi wadah dakwah kampus yang membentuk generasi muslim berilmu, berakhlak, dan berdaya, melalui lingkungan Islami yang hangat, inklusif, serta mendorong pengembangan potensi setiap anggotanya.</p>  <!-- isi visi UKM Labbaik -->
+                </article>                                                  <!-- akhir kartu visi -->
+
+                <!-- BAGIAN 4B: KOLOM KIRI (PIL BERWARNA) DAN KOLOM KANAN (MISI + KEUNTUNGAN) -->
+                <div class="grid-misi">                                     <!-- pembagi dua kolom: dekorasi di kiri, kartu di kanan -->
+
+                    <!-- Dekorasi saja, tidak dibaca pembaca layar (aria-hidden). -->
+                    <div class="dekorasi" aria-hidden="true">               <!-- kolom kiri berisi pil dan lingkaran penghias -->
+                        <span class="pil pil-biru"></span>                  <!-- pil biru panjang -->
+                        <span class="pil pil-navy"></span>                  <!-- pil navy panjang -->
+                        <div class="grup-kuning">                           <!-- pembungkus pil kuning beserta lingkaran-lingkarannya -->
+                            <span class="pil pil-kuning"></span>            <!-- pil kuning panjang -->
+                            <span class="bulat bulat-kuning-muda"></span>   <!-- lingkaran kuning muda -->
+                            <span class="bulat bulat-titik"></span>         <!-- titik kuning kecil -->
+                            <span class="bulat bulat-biru"></span>          <!-- lingkaran biru -->
+                        </div>                                              <!-- akhir pembungkus pil kuning -->
+                    </div>                                                  <!-- akhir kolom dekorasi -->
+
+                    <div class="kolom-kartu">                               <!-- kolom kanan: Misi di atas, Keuntungan di bawah -->
+
+                        <!-- BAGIAN 4C: KARTU MISI (7 POIN DENGAN IKON) -->
+                        <article class="kartu kartu-misi">                  <!-- kartu navy untuk misi -->
+                            <h3>Misi</h3>                                   <!-- judul kartu misi -->
+                            <ul class="daftar-misi">                        <!-- daftar tujuh poin misi -->
+                                <li>                                        <!-- poin misi 1 -->
+                                    <svg class="ikon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 21h18"/><path d="M5 21v-7h14v7"/><path d="M7 14a5 5 0 0 1 10 0"/><path d="M12 9V6"/><path d="M11 6h2"/><path d="M10 21v-3a2 2 0 0 1 4 0v3"/></svg>  <!-- ikon masjid (gambar vektor SVG) -->
+                                    <span>Menguatkan penerapan nilai-nilai Islam dalam setiap aktivitas Labbaik</span>  <!-- tulisan poin misi 1 -->
+                                </li>                                       <!-- akhir poin 1 -->
+                                <li>                                        <!-- poin misi 2 -->
+                                    <svg class="ikon" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg>  <!-- ikon buku terbuka -->
+                                    <span>Menghadirkan pembinaan keislaman yang terarah dan mudah diikuti.</span>  <!-- tulisan poin misi 2 -->
+                                </li>                                       <!-- akhir poin 2 -->
+                                <li>                                        <!-- poin misi 3 -->
+                                    <svg class="ikon" viewBox="0 0 24 24" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>  <!-- ikon dua orang (kebersamaan) -->
+                                    <span>Membangun budaya kekeluargaan dan kolaborasi dalam dakwah kampus.</span>  <!-- tulisan poin misi 3 -->
+                                </li>                                       <!-- akhir poin 3 -->
+                                <li>                                        <!-- poin misi 4 -->
+                                    <svg class="ikon" viewBox="0 0 24 24" aria-hidden="true"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/></svg>  <!-- ikon hati -->
+                                    <span>Menciptakan lingkungan Islami yang hangat, inklusif, dan mendukung proses hijrah.</span>  <!-- tulisan poin misi 4 -->
+                                </li>                                       <!-- akhir poin 4 -->
+                                <li>                                        <!-- poin misi 5 -->
+                                    <svg class="ikon" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>  <!-- ikon balon percakapan -->
+                                    <span>Mewujudkan komunikasi yang santun dan beradab.</span>  <!-- tulisan poin misi 5 -->
+                                </li>                                       <!-- akhir poin 5 -->
+                                <li>                                        <!-- poin misi 6 -->
+                                    <svg class="ikon" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 20h10"/><path d="M10 20c5.5-2.5.8-6.4 3-10"/><path d="M9.5 9.4c1.1.8 1.8 2.2 2.3 3.7-2 .4-3.5.4-4.8-.3-1.2-.6-2.3-1.9-3-4.2 2.8-.5 4.4 0 5.5.8z"/><path d="M14.1 6a7 7 0 0 0-1.1 4c1.9-.1 3.3-.6 4.3-1.4 1-1 1.6-2.3 1.7-4.6-2.7.1-4 1-4.9 2z"/></svg>  <!-- ikon tunas tanaman (berkembang) -->
+                                    <span>Mengembangkan potensi dan soft skill melalui pelatihan dan amanah organisasi kampus.</span>  <!-- tulisan poin misi 6 -->
+                                </li>                                       <!-- akhir poin 6 -->
+                                <li>                                        <!-- poin misi 7 -->
+                                    <svg class="ikon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/><path d="m9 12 2 2 4-4"/></svg>  <!-- ikon perisai dengan centang -->
+                                    <span>Menguatkan akhlak dan karakter kepemimpinan anggota.</span>  <!-- tulisan poin misi 7 -->
+                                </li>                                       <!-- akhir poin 7 -->
+                            </ul>                                           <!-- akhir daftar misi -->
+                        </article>                                          <!-- akhir kartu misi -->
+
+                        <!-- BAGIAN 4D: KARTU KEUNTUNGAN MENJADI BAGIAN KELUARGA UKM -->
+                        <article class="kartu kartu-untung">                <!-- kartu navy untuk keuntungan bergabung -->
+                            <h3>Keuntungan Menjadi Bagian Dari Keluarga UKM Labbaik</h3>  <!-- judul kartu keuntungan -->
+                            <div class="item-untung">                       <!-- kartu putih keuntungan 1 -->
+                                <strong>Pembinaan Mudah Diikuti</strong>    <!-- judul keuntungan 1 -->
+                                <p>Kajian &amp; pendampingan yang relevan untuk kehidupan kampus.</p>  <!-- penjelasan keuntungan 1 -->
+                            </div>                                          <!-- akhir keuntungan 1 -->
+                            <div class="item-untung">                       <!-- kartu putih keuntungan 2 -->
+                                <strong>Relasi &amp; Lingkungan Suportif</strong>  <!-- judul keuntungan 2 -->
+                                <p>Bertumbuh bersama dalam suasana kekeluargaan dan inklusif.</p>  <!-- penjelasan keuntungan 2 -->
+                            </div>                                          <!-- akhir keuntungan 2 -->
+                            <div class="item-untung">                       <!-- kartu putih keuntungan 3 -->
+                                <strong>Soft Skill &amp; Kepemimpinan</strong>  <!-- judul keuntungan 3 -->
+                                <p>Belajar mengelola amanah, komunikasi santun, dan kolaborasi.</p>  <!-- penjelasan keuntungan 3 -->
+                            </div>                                          <!-- akhir keuntungan 3 -->
+                        </article>                                          <!-- akhir kartu keuntungan -->
+                    </div>                                                  <!-- akhir kolom kanan -->
+                </div>                                                      <!-- akhir pembagi dua kolom -->
+            </div>                                                          <!-- akhir wadah kartu -->
+        </section>                                                          <!-- akhir bagian visi misi -->
+
+        <!-- ========================================================
+             BAGIAN 5: FAQ (PERTANYAAN YANG SERING DIAJUKAN)
+             Klik pertanyaan untuk membuka atau menutup jawaban.
+             Semua pertanyaan boleh terbuka bersamaan (diatur di script.js).
+             Untuk mengganti pertanyaan atau jawaban, ubah teksnya saja.
+             ======================================================== -->
+        <section class="faq" aria-labelledby="judul-faq">                   <!-- bagian FAQ -->
+            <div class="judul-seksi">                                       <!-- pembungkus judul FAQ -->
+                <h2 id="judul-faq">FAQ</h2>                                 <!-- judul FAQ -->
+                <p>Hal-hal yang sering ditanyakan kepada kami</p>           <!-- kalimat di bawah judul -->
+            </div>                                                          <!-- akhir pembungkus judul -->
+
+            <div class="faq-daftar">                                        <!-- pembungkus kelima pertanyaan -->
+                <div class="faq-item">                                      <!-- pertanyaan 1 -->
+                    <button class="faq-pertanyaan" type="button" id="faq-tombol-1" aria-expanded="false" aria-controls="faq-jawaban-1">  <!-- tombol yang diklik untuk membuka jawaban -->
+                        <span>Apa itu UKM labbaik ?</span>                  <!-- teks pertanyaan 1 -->
+                        <svg class="faq-panah" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>  <!-- ikon panah ke bawah -->
+                    </button>                                               <!-- akhir tombol -->
+                    <div class="faq-jawaban" id="faq-jawaban-1" role="region" aria-labelledby="faq-tombol-1">  <!-- area jawaban, tertutup sampai tombol diklik -->
+                        <div class="faq-jawaban-luar">                      <!-- pembungkus yang menyembunyikan isi saat tertutup -->
+                            <div class="faq-jawaban-isi">                   <!-- kotak isi jawaban -->
+                                <p>UKM labbaik merupakan Lembaga Aktivis Islam Kampus atau Unit Kerohanian Islam yang menjadi satu-satunya UKM Kerohanian Islam di Kampus Politeknik Negeri Jember.</p>  <!-- jawaban 1 -->
+                            </div>                                          <!-- akhir kotak isi -->
+                        </div>                                              <!-- akhir pembungkus -->
+                    </div>                                                  <!-- akhir area jawaban -->
+                </div>                                                      <!-- akhir pertanyaan 1 -->
+
+                <div class="faq-item">                                      <!-- pertanyaan 2 -->
+                    <button class="faq-pertanyaan" type="button" id="faq-tombol-2" aria-expanded="false" aria-controls="faq-jawaban-2">  <!-- tombol pertanyaan 2 -->
+                        <span>Bagaimana struktur kepengurusan di labbaik ?</span>  <!-- teks pertanyaan 2 -->
+                        <svg class="faq-panah" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>  <!-- ikon panah -->
+                    </button>                                               <!-- akhir tombol -->
+                    <div class="faq-jawaban" id="faq-jawaban-2" role="region" aria-labelledby="faq-tombol-2">  <!-- area jawaban 2 -->
+                        <div class="faq-jawaban-luar">                      <!-- pembungkus penyembunyi -->
+                            <div class="faq-jawaban-isi">                   <!-- kotak isi jawaban -->
+                                <p>Struktur kepengurusan terdiri dari BPH dan enam departemen: Kominfo, Syiar, Kemuslimahan, PSDM, KWU, dan Minat &amp; Bakat.</p>  <!-- jawaban 2 -->
+                            </div>                                          <!-- akhir kotak isi -->
+                        </div>                                              <!-- akhir pembungkus -->
+                    </div>                                                  <!-- akhir area jawaban -->
+                </div>                                                      <!-- akhir pertanyaan 2 -->
+
+                <div class="faq-item">                                      <!-- pertanyaan 3 -->
+                    <button class="faq-pertanyaan" type="button" id="faq-tombol-3" aria-expanded="false" aria-controls="faq-jawaban-3">  <!-- tombol pertanyaan 3 -->
+                        <span>Apa saja kegiatan labbaik ?</span>            <!-- teks pertanyaan 3 -->
+                        <svg class="faq-panah" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>  <!-- ikon panah -->
+                    </button>                                               <!-- akhir tombol -->
+                    <div class="faq-jawaban" id="faq-jawaban-3" role="region" aria-labelledby="faq-tombol-3">  <!-- area jawaban 3 -->
+                        <div class="faq-jawaban-luar">                      <!-- pembungkus penyembunyi -->
+                            <div class="faq-jawaban-isi">                   <!-- kotak isi jawaban -->
+                                <p>Kegiatan meliputi kajian rutin, pembinaan keislaman, pengembangan diri, kewirausahaan, dan penyaluran minat bakat anggota.</p>  <!-- jawaban 3 -->
+                            </div>                                          <!-- akhir kotak isi -->
+                        </div>                                              <!-- akhir pembungkus -->
+                    </div>                                                  <!-- akhir area jawaban -->
+                </div>                                                      <!-- akhir pertanyaan 3 -->
+
+                <div class="faq-item">                                      <!-- pertanyaan 4 -->
+                    <button class="faq-pertanyaan" type="button" id="faq-tombol-4" aria-expanded="false" aria-controls="faq-jawaban-4">  <!-- tombol pertanyaan 4 -->
+                        <span>Bagaimana cara bergabung menjadi bagian dari keluarga labbaik ?</span>  <!-- teks pertanyaan 4 -->
+                        <svg class="faq-panah" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>  <!-- ikon panah -->
+                    </button>                                               <!-- akhir tombol -->
+                    <div class="faq-jawaban" id="faq-jawaban-4" role="region" aria-labelledby="faq-tombol-4">  <!-- area jawaban 4 -->
+                        <div class="faq-jawaban-luar">                      <!-- pembungkus penyembunyi -->
+                            <div class="faq-jawaban-isi">                   <!-- kotak isi jawaban -->
+                                <p>Pendaftaran dibuka setiap awal semester melalui open recruitment, atau hubungi kontak yang tersedia di halaman ini.</p>  <!-- jawaban 4 -->
+                            </div>                                          <!-- akhir kotak isi -->
+                        </div>                                              <!-- akhir pembungkus -->
+                    </div>                                                  <!-- akhir area jawaban -->
+                </div>                                                      <!-- akhir pertanyaan 4 -->
+
+                <div class="faq-item">                                      <!-- pertanyaan 5 -->
+                    <button class="faq-pertanyaan" type="button" id="faq-tombol-5" aria-expanded="false" aria-controls="faq-jawaban-5">  <!-- tombol pertanyaan 5 -->
+                        <span>Apa saja manfaat bagi saya jika ikut labbaik ?</span>  <!-- teks pertanyaan 5 -->
+                        <svg class="faq-panah" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>  <!-- ikon panah -->
+                    </button>                                               <!-- akhir tombol -->
+                    <div class="faq-jawaban" id="faq-jawaban-5" role="region" aria-labelledby="faq-tombol-5">  <!-- area jawaban 5 -->
+                        <div class="faq-jawaban-luar">                      <!-- pembungkus penyembunyi -->
+                            <div class="faq-jawaban-isi">                   <!-- kotak isi jawaban -->
+                                <p>Menambah wawasan keislaman, saudara seiman, serta melatih softskill dan hardskill.</p>  <!-- jawaban 5 -->
+                            </div>                                          <!-- akhir kotak isi -->
+                        </div>                                              <!-- akhir pembungkus -->
+                    </div>                                                  <!-- akhir area jawaban -->
+                </div>                                                      <!-- akhir pertanyaan 5 -->
+            </div>                                                          <!-- akhir pembungkus pertanyaan -->
+        </section>                                                          <!-- akhir bagian FAQ -->
+    </main>                                                                 <!-- akhir isi utama -->
+
+    <!-- ============================================================
+         BAGIAN 6: FOOTER
+         ============================================================ -->
+    <footer class="site-footer">                                            <!-- bagian kaki halaman berwarna navy -->
+        <div class="footer-utama">                                          <!-- pembungkus tiga kolom footer -->
+
+            <!-- BAGIAN 6A: IDENTITAS DAN ALAMAT -->
+            <div class="footer-kolom footer-identitas">                     <!-- kolom kiri: logo dan alamat -->
+                <a class="footer-brand" href="index.html" data-home-link>   <!-- link logo footer menuju Halaman Utama -->
+                    <img src="images/logo-labbaik.png" alt="Logo UKM LABBAIK">  <!-- logo kecil di footer -->
+                    <span>                                                  <!-- pembungkus nama dan slogan -->
+                        <strong>UKM LABBAIK</strong>                        <!-- nama organisasi -->
+                        <small>Berkarya · Berkarakter · Berdampak</small>   <!-- slogan, ganti di sini jika berubah -->
+                    </span>                                                 <!-- akhir pembungkus -->
+                </a>                                                        <!-- akhir link logo footer -->
+                <h2 class="footer-alamat-judul">                            <!-- judul kecil "Alamat" -->
+                    <svg class="ikon-pin" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>  <!-- ikon penanda lokasi -->
+                    Alamat                                                  <!-- tulisan judul alamat -->
+                </h2>                                                       <!-- akhir judul alamat -->
+                <!-- GANTI ALAMAT SEKRETARIAT DI BAGIAN BERIKUT JIKA BERUBAH. -->
+                <address>                                                   <!-- tag khusus untuk alamat -->
+                    Jl. Mastrip PO BOX 164,<br>                             <!-- baris alamat 1, br = pindah baris -->
+                    Jember - Jawa Timur<br>                                 <!-- baris alamat 2 -->
+                    Indonesia                                               <!-- baris alamat 3 -->
+                </address>                                                  <!-- akhir alamat -->
+            </div>                                                          <!-- akhir kolom identitas -->
+
+            <!-- BAGIAN 6B: NAVIGASI FOOTER -->
+            <div class="footer-kolom footer-navigasi">                      <!-- kolom tengah: daftar link halaman -->
+                <h2>NAVIGASI</h2>                                           <!-- judul kolom navigasi -->
+                <a href="index.html" data-home-link>Halaman Utama</a>       <!-- link ke Halaman Utama (kembali ke paling atas) -->
+                <a href="../halaman_struktur_organisasi/halaman_struktur_organisasi.html">Struktur Organisasi</a>  <!-- link ke halaman struktur organisasi -->
+                <a href="../halaman_kompetisi/halaman_kompetisi.html">Kompetisi</a>                      <!-- link ke halaman kompetisi -->
+                <a href="../halaman_infaq/halaman_infaq.html">Keuangan</a>                        <!-- link ke halaman keuangan -->
+                <a href="../galeri/halaman_galeri(1).html">Galeri</a>                            <!-- link ke halaman galeri -->
+                <a href="../halaman_aspirasi/halaman_aspirasi.html">Aspirasi</a>                        <!-- link ke halaman aspirasi -->
+            </div>                                                          <!-- akhir kolom navigasi -->
+
+            <!-- BAGIAN 6C: MEDIA SOSIAL DAN KONTAK
+                 Ganti nilai href (alamat link) dan teks kecil di bawah nama jika berubah. -->
+            <div class="footer-kolom footer-sosial">                        <!-- kolom kanan: media sosial dan kontak -->
+                <h2>IKUTI KAMI</h2>                                         <!-- judul kolom sosial -->
+                <div class="sosial-grid">                                   <!-- susunan dua kolom kontak -->
+                    <a class="sosial-item" href="https://www.instagram.com/ukmlabbaik?knvt=MTh5YWswcHdubXpiZg==" target="_blank" rel="noopener noreferrer">  <!-- link Instagram, dibuka di tab baru -->
+                        <span class="sosial-ikon ig" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="2" y="2" width="20" height="20" rx="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><path d="M17.5 6.5h.01"/></svg></span>  <!-- kotak ikon Instagram -->
+                        <span class="sosial-teks"><strong>Instagram</strong><small>ukmlabbaik</small></span>  <!-- nama dan akun Instagram -->
+                    </a>                                                    <!-- akhir link Instagram -->
+                    <a class="sosial-item" href="https://wa.me/6283835371950" target="_blank" rel="noopener noreferrer">  <!-- link WhatsApp (nomor ditulis dengan awalan 62) -->
+                        <span class="sosial-ikon wa" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"/></svg></span>  <!-- kotak ikon WhatsApp -->
+                        <span class="sosial-teks"><strong>WhatsApp</strong><small>083835371950</small></span>  <!-- nama dan nomor WhatsApp -->
+                    </a>                                                    <!-- akhir link WhatsApp -->
+                    <a class="sosial-item" href="https://youtube.com/@ukmlabbaikofficial?si=y-AkjwFcgKtFW7fB" target="_blank" rel="noopener noreferrer">  <!-- link YouTube, dibuka di tab baru -->
+                        <span class="sosial-ikon yt" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M2.5 17a24.12 24.12 0 0 1 0-10 2 2 0 0 1 1.4-1.4 49.56 49.56 0 0 1 16.2 0A2 2 0 0 1 21.5 7a24.12 24.12 0 0 1 0 10 2 2 0 0 1-1.4 1.4 49.55 49.55 0 0 1-16.2 0A2 2 0 0 1 2.5 17"/><path d="m10 15 5-3-5-3z"/></svg></span>  <!-- kotak ikon YouTube -->
+                        <span class="sosial-teks"><strong>YouTube</strong><small>UKM LABBAIK Official</small></span>  <!-- nama dan akun YouTube -->
+                    </a>                                                    <!-- akhir link YouTube -->
+                    <a class="sosial-item" href="mailto:ukm.labbaik@polije.ac.id">  <!-- link email, membuka aplikasi email -->
+                        <span class="sosial-ikon em" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg></span>  <!-- kotak ikon email -->
+                        <span class="sosial-teks"><strong>Email</strong><small>ukm.labbaik@polije.ac.id</small></span>  <!-- nama dan alamat email -->
+                    </a>                                                    <!-- akhir link email -->
+                </div>                                                      <!-- akhir susunan kontak -->
+            </div>                                                          <!-- akhir kolom sosial -->
+        </div>                                                              <!-- akhir pembungkus tiga kolom -->
+
+        <!-- BAGIAN 6D: BARIS COPYRIGHT PALING BAWAH -->
+        <div class="footer-bawah">                                          <!-- garis paling bawah berwarna lebih gelap -->
+            <div class="footer-bawah-isi">                                  <!-- pembungkus dua tulisan copyright -->
+                <span>© Copyright <strong>UKM Labbaik</strong>.</span>      <!-- tulisan hak cipta di kiri -->
+                <span>Development by BaksoTech</span>                       <!-- tulisan pembuat di kanan -->
+            </div>                                                          <!-- akhir pembungkus copyright -->
+        </div>                                                              <!-- akhir baris copyright -->
+    </footer>                                                               <!-- akhir footer -->
+
+    <!-- ============================================================
+         PEMANGGILAN JAVASCRIPT
+         Mengatur FAQ, menu HP, kembali ke atas, dan efek pindah halaman.
+         ============================================================ -->
+    <script src="script.js" defer></script>                                 <!-- memanggil file JavaScript, defer = dijalankan setelah HTML selesai dimuat -->
+</body>                                                                     <!-- akhir isi halaman -->
+</html>                                                                     <!-- akhir dokumen HTML -->
