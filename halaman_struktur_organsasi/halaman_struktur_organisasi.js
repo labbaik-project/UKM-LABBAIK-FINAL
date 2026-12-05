@@ -1,18 +1,20 @@
 "use strict";
+const HOME_DIR = "../halaman_utama";
+
 const SITE = {
   org: {
     name: "UKM Labbaik",
     tagline: "Unit Kegiatan Mahasiswa",
     slogan: "Berkarya · Berkarakter · Berdampak",
-    logo: "d:\\KAMPUS\\Worskshop Apps Design\\image\\Logo Labbaik.png",
+    logo: HOME_DIR + "/images/logo-labbaik.png",
   },
 
   nav: [
-    { label: "Halaman Utama", href: "../halaman_utama/index.html" },
-    { label: "Struktur Organisasi", href: "../halaman_struktur_organisasi/halaman_struktur_organisasi.html" },
+    { label: "Halaman Utama", href: HOME_DIR + "/index.html" },
+    { label: "Struktur Organisasi", href: "../halaman_struktur_organisasi.html" },
     { label: "Keuangan", href: "../halaman_infaq/halaman_infaq.html" },
     { label: "Kompetisi", href: "../halaman_kompetisi/halaman_kompetisi.html" },
-    { label: "Galeri", href: "../galeri/halaman_galeri(1).html" },
+    { label: "Galeri", href: "../halaman_galeri(2).html" },
     { label: "Aspirasi", href: "../halaman_aspirasi/halaman_aspirasi.html" },
   ],
 
@@ -123,7 +125,6 @@ function Footer(active) {
       h("p", { style: "margin:0" }, "© Copyright ", h("strong", {}, org.name), "."),
       h("p", { style: "margin:0" }, f.credit)));
 }
-
 function mountPage({ active, hero, content }) {
   document.getElementById("app").replaceChildren(
     Header(active),
@@ -132,7 +133,6 @@ function mountPage({ active, hero, content }) {
     Footer(active),
   );
 }
-
 const PAGE = {
   hero: {
     title: "Struktur Organisasi",
