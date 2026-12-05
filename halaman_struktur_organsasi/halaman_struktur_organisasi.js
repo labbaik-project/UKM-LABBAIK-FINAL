@@ -10,7 +10,7 @@ const SITE = {
   },
 
   nav: [
-    { label: "Halaman Utama", href: HOME_DIR + "/index.html" },
+    { label: "Halaman Utama", href: HOME_DIR + "../index.html" },
     { label: "Struktur Organisasi", href: "../halaman_struktur_organisasi.html" },
     { label: "Keuangan", href: "../halaman_infaq/halaman_infaq.html" },
     { label: "Kompetisi", href: "../halaman_kompetisi/halaman_kompetisi.html" },
@@ -55,7 +55,7 @@ function Header(active) {
 
   const links = nav.map((item) => {
     const isActive = item.label === active;
-    return h("li", {}, h("a", {
+    return h("li", { class: "nav__item" + (isActive ? " is-active" : "") }, h("a", {
       class: "nav__link" + (isActive ? " is-active" : ""),
       href: item.href,
       "aria-current": isActive ? "page" : null,
@@ -125,6 +125,7 @@ function Footer(active) {
       h("p", { style: "margin:0" }, "© Copyright ", h("strong", {}, org.name), "."),
       h("p", { style: "margin:0" }, f.credit)));
 }
+
 function mountPage({ active, hero, content }) {
   document.getElementById("app").replaceChildren(
     Header(active),
@@ -133,13 +134,13 @@ function mountPage({ active, hero, content }) {
     Footer(active),
   );
 }
+
 const PAGE = {
   hero: {
     title: "Struktur Organisasi",
     subtitle: "Kenali pengurus dan struktur organisasi UKM Labbaik periode aktif.",
   },
   singleOpen: false,
-};
 const PHOTO_EXT = "jpg";
 const DIVISIONS = [
   {
