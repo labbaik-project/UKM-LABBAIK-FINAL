@@ -1,17 +1,15 @@
 "use strict";
-const HOME_DIR = "../halaman_utama";
-
 const SITE = {
   org: {
     name: "UKM Labbaik",
     tagline: "Unit Kegiatan Mahasiswa",
     slogan: "Berkarya · Berkarakter · Berdampak",
-    logo: HOME_DIR + ".../halaman_utama/images/logo-labbaik.png",
+    logo: "../halaman_utama/images/logo-labbaik.png",
   },
 
   nav: [
-    { label: "Halaman Utama", href: HOME_DIR + "../index.html" },
-    { label: "Struktur Organisasi", href: "../halaman_struktur_organisasi.html" },
+    { label: "Halaman Utama", href: "../halaman_utama/index.html" },
+    { label: "Struktur Organisasi", href: "halaman_struktur_organisasi.html" },
     { label: "Keuangan", href: "../halaman_infaq/halaman_infaq.html" },
     { label: "Kompetisi", href: "../halaman_kompetisi/halaman_kompetisi.html" },
     { label: "Galeri", href: "../halaman_galeri(2).html" },
@@ -140,7 +138,7 @@ const PAGE = {
     title: "Struktur Organisasi",
     subtitle: "Kenali pengurus dan struktur organisasi UKM Labbaik periode aktif.",
   },
-  singleOpen: false,
+  singleOpen: false;}
 const PHOTO_EXT = "jpg";
 const DIVISIONS = [
   {
