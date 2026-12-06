@@ -138,7 +138,8 @@ const PAGE = {
     title: "Struktur Organisasi",
     subtitle: "Kenali pengurus dan struktur organisasi UKM Labbaik periode aktif.",
   },
-  singleOpen: false;}
+  singleOpen: false
+};
 const PHOTO_EXT = "jpg";
 const DIVISIONS = [
   {
