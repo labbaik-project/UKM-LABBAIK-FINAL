@@ -6,7 +6,7 @@ const SITE = {
     name: "UKM Labbaik",
     tagline: "Unit Kegiatan Mahasiswa",
     slogan: "Berkarya · Berkarakter · Berdampak",
-    logo: HOME_DIR + "/images/logo-labbaik.png",
+    logo: HOME_DIR + ".../halaman_utama/images/logo-labbaik.png",
   },
 
   nav: [
