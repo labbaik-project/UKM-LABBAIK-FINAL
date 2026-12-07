@@ -4,7 +4,7 @@ const SITE = {
     name: "UKM Labbaik",
     tagline: "Unit Kegiatan Mahasiswa",
     slogan: "Berkarya · Berkarakter · Berdampak",
-    logo: "d:\\KAMPUS\\Worskshop Apps Design\\image\\Logo Labbaik.png",
+    logo: "../halaman_utama/images/logo-labbaik.png",
   },
 
   nav: [
@@ -13,20 +13,20 @@ const SITE = {
     { label: "Keuangan", href: "../halaman_infaq/halaman_infaq.html" },
     { label: "Kompetisi", href: "../halaman_kompetisi/halaman_kompetisi.html" },
     { label: "Galeri", href: "../galeri/halaman_galeri(1).html" },
-    { label: "Aspirasi", href: "../halaman_aspirasi/halaman_aspirasi.html" },
+    { label: "Aspirasi", href: "halaman_aspirasi.html" },
   ],
 
   footer: {
     address: ["Jl. Mastrip PO BOX 164,", "Jember - Jawa Timur", "Indonesia"],
     socials: [
       { name: "Instagram", handle: "ukmlabbaik", href: "https://instagram.com/ukmlabbaik",
-        icon: "assets/icon-instagram.svg", rgb: "225, 48, 108" },
+        icon: "../halaman_struktur_organsasi/assets/icon-instagram.svg", rgb: "225, 48, 108" },
       { name: "WhatsApp", handle: "083835371950", href: "https://wa.me/6283835371950",
-        icon: "assets/icon-message-circle.svg", rgb: "37, 211, 102" },
+        icon: "../halaman_struktur_organsasi/assets/icon-message-circle.svg", rgb: "37, 211, 102" },
       { name: "YouTube", handle: "UKM LABBAIK Official", href: "#",
-        icon: "assets/icon-youtube.svg", rgb: "255, 0, 0" },
+        icon: "../halaman_struktur_organsasi/assets/icon-youtube.svg", rgb: "255, 0, 0" },
       { name: "Email", handle: "ukm.labaik@polije.ac.id", href: "mailto:ukm.labaik@polije.ac.id",
-        icon: "assets/icon-mail.svg", rgb: "59, 130, 246" },
+        icon: "../halaman_struktur_organsasi/assets/icon-mail.svg", rgb: "59, 130, 246" },
     ],
     credit: "Development by BaksoTech",
   },

@@ -75,6 +75,11 @@ img { display: block; max-width: 100%; }
   list-style: none;
 }
 .nav__link {
+  transition:
+    opacity .15s,
+    background-color .22s ease,
+    color .22s ease,
+    border-radius .22s ease;
   display: block;
   font-size: 13px; font-weight: 500; line-height: 16px;
   color: var(--cream);
@@ -83,6 +88,10 @@ img { display: block; max-width: 100%; }
 }
 .nav__link:hover { 
   opacity: .75; 
+}
+.nav__item {
+  margin-top: 0;
+  transition: margin-top .22s ease;
 }
 .nav__link.is-active {
   position: relative;
