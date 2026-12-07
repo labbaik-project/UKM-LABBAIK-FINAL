@@ -1,0 +1,204 @@
+[33mcommit 25caa1030efe58f177c90e3eefde395779d26f5f[m[33m ([m[1;36mHEAD[m[33m -> [m[1;32mmain[m[33m, [m[1;31morigin/main[m[33m, [m[1;31morigin/HEAD[m[33m)[m
+Author: bening sang embun <beningsangembun@gmail.com>
+Date:   Mon Dec 7 19:01:49 2026 +0700
+
+    Perbaiki link navigasi
+
+[33mcommit 6ffd200d752ce493c53ae4405a055e8808394025[m
+Author: bening sang embun <beningsangembun@gmail.com>
+Date:   Mon Dec 7 18:46:03 2026 +0700
+
+    Perbaiki link navigasi
+
+[33mcommit 412d91e46e6bd729e1d6e329a499e50169a30b27[m
+Author: bening sang embun <beningsangembun@gmail.com>
+Date:   Mon Dec 7 18:38:40 2026 +0700
+
+    Perbaiki link navigasi
+
+[33mcommit 041155249449fb2f08e8ecbef13669a5b7391424[m
+Author: bening sang embun <beningsangembun@gmail.com>
+Date:   Mon Dec 7 17:46:56 2026 +0700
+
+    Perbaiki link navigasi
+
+[33mcommit 0f2d4ef57b14d801be2372ca54e87472a98f3356[m
+Author: bening sang embun <beningsangembun@gmail.com>
+Date:   Mon Dec 7 17:38:26 2026 +0700
+
+    Perbaiki link navigasi
+
+[33mcommit 777b85823ed3010da9b799dcdab223b28dea3c6e[m
+Author: bening sang embun <beningsangembun@gmail.com>
+Date:   Mon Dec 7 17:32:10 2026 +0700
+
+    Perbaiki link navigasi
+
+[33mcommit e5b307208f9bc03380e93b8805e902e1f8f5f0a9[m
+Author: bening sang embun <beningsangembun@gmail.com>
+Date:   Mon Dec 7 17:26:49 2026 +0700
+
+    Perbaiki link navigasi
+
+[33mcommit 0c032260139bb83fe19485e24c75b3bdbd625acc[m
+Author: bening sang embun <beningsangembun@gmail.com>
+Date:   Mon Dec 7 17:20:01 2026 +0700
+
+    Perbaiki link navigasi
+
+[33mcommit f848a592ee78d9f51b483b79994f10106013c5c1[m
+Merge: 87743bf d32d096
+Author: bening sang embun <beningsangembun@gmail.com>
+Date:   Mon Dec 7 17:06:05 2026 +0700
+
+    Merge branch 'main' of https://github.com/labbaik-project/UKM-LABBAIK-FINAL
+
+[33mcommit 87743bf0b1db84f3195495dae3ec9a45ade887b9[m
+Author: bening sang embun <beningsangembun@gmail.com>
+Date:   Mon Dec 7 17:05:48 2026 +0700
+
+    Perbaiki link navigasi
+
+[33mcommit d32d096dd2053639a147c70e36926d064d1ac7d6[m
+Author: Pandya Farel Arkananta <pandyafarelarkananta@gmail.com>
+Date:   Sun Dec 6 08:38:39 2026 +0700
+
+    Update halaman_aspirasi.js
+
+[33mcommit 6af14d7230542fcc0d121675e3ffe7fc29d292e8[m
+Author: Pandya Farel Arkananta <pandyafarelarkananta@gmail.com>
+Date:   Sun Dec 6 08:33:09 2026 +0700
+
+    Update halaman_struktur_organisasi.js
+
+[33mcommit c5d79eb80854da822a896b13113d607bdd97e7f5[m
+Author: Pandya Farel Arkananta <pandyafarelarkananta@gmail.com>
+Date:   Sun Dec 6 08:28:05 2026 +0700
+
+    Update halaman_struktur_organisasi.html
+
+[33mcommit 1b6fb2bc2040433db7ce2e348f9f07ebd9830896[m
+Author: Pandya Farel Arkananta <pandyafarelarkananta@gmail.com>
+Date:   Sun Dec 6 08:26:54 2026 +0700
+
+    Update halaman_struktur_organisasi.js
+
+[33mcommit 487064b24ce85f063ec9b08f7df7ac42c411b1cb[m
+Author: Pandya Farel Arkananta <pandyafarelarkananta@gmail.com>
+Date:   Sun Dec 6 08:20:22 2026 +0700
+
+    Delete halaman_struktur_organsasi directory
+
+[33mcommit 853c139a0f7b87f27292ab563cad9e20cc555fff[m
+Author: Pandya Farel Arkananta <pandyafarelarkananta@gmail.com>
+Date:   Sun Dec 6 08:19:33 2026 +0700
+
+    renaming the folder name
+
+[33mcommit 9335bd650acd4a55873ec46cc29c87bc340aaf69[m
+Author: Pandya Farel Arkananta <pandyafarelarkananta@gmail.com>
+Date:   Sun Dec 6 07:43:14 2026 +0700
+
+    Rename halaman_struktur_organisasi.html to halaman_struktur_organisasi.html
+
+[33mcommit 82a7b9f5f89c5aa448a33431e56447a1c9040442[m
+Author: Pandya Farel Arkananta <pandyafarelarkananta@gmail.com>
+Date:   Sun Dec 6 07:42:48 2026 +0700
+
+    Rename halaman_struktur_organisasi.css to halaman_struktur_organisasi.css
+
+[33mcommit 78ae19248cad563a9a9e69e36024b5494c44da9b[m
+Author: Pandya Farel Arkananta <pandyafarelarkananta@gmail.com>
+Date:   Sun Dec 6 07:40:54 2026 +0700
+
+    Rename halaman_struktur_organisasihalaman_struktur_organisasi.js to halaman_struktur_organisasi/halaman_struktur_organisasi.js
+
+[33mcommit 0655d080b9537947afc331ecf70b08c5b3584579[m
+Author: Pandya Farel Arkananta <pandyafarelarkananta@gmail.com>
+Date:   Sun Dec 6 07:39:38 2026 +0700
+
+    Update and rename halaman_struktur_organsasi/halaman_struktur_organisasi.js to halaman_struktur_organisasihalaman_struktur_organisasi.js
+
+[33mcommit afdadba006f6db2a93c5c90a06da235131b080b2[m
+Author: Pandya Farel Arkananta <pandyafarelarkananta@gmail.com>
+Date:   Sun Dec 6 07:15:01 2026 +0700
+
+    Update halaman_struktur_organisasi.html
+
+[33mcommit 9a9416ddef4f33942dcb2e1a59b4d842b91bd821[m
+Author: Pandya Farel Arkananta <pandyafarelarkananta@gmail.com>
+Date:   Sun Dec 6 07:13:37 2026 +0700
+
+    Update halaman_struktur_organisasi.js
+
+[33mcommit 5649b6ffde017429f92f6360f7b98f7816813502[m
+Author: bening sang embun <beningsangembun@gmail.com>
+Date:   Sun Dec 6 06:27:04 2026 +0700
+
+    Menambahkan halaman kompetisi dan update halaman infaq
+
+[33mcommit 1e59edfc117368072fc5ed96595af22aed7b6cd0[m
+Author: Pandya Farel Arkananta <pandyafarelarkananta@gmail.com>
+Date:   Sat Dec 5 22:51:11 2026 +0700
+
+    Update halaman_aspirasi.css
+
+[33mcommit 298831e006f45a6e28c162fabc85b30206daba59[m
+Author: Pandya Farel Arkananta <pandyafarelarkananta@gmail.com>
+Date:   Sat Dec 5 21:46:21 2026 +0700
+
+    Update halaman_struktur_organisasi.js
+
+[33mcommit 089420c0171b2df260ff4a9c56e8935c9ff2e896[m
+Author: Pandya Farel Arkananta <pandyafarelarkananta@gmail.com>
+Date:   Sat Dec 5 21:44:47 2026 +0700
+
+    Refactor transition properties and add view transitions
+
+[33mcommit b7ea138285e7e12cbedbf3946dad045749377f48[m
+Author: Pandya Farel Arkananta <pandyafarelarkananta@gmail.com>
+Date:   Sat Dec 5 21:27:57 2026 +0700
+
+    Update halaman_struktur_organisasi.js
+
+[33mcommit 88b942e2c349d7f7ef6982f750cc861b6f575f67[m
+Author: Aditya Yogi Afrifinanta <ayayogideal1178@gmail.com>
+Date:   Sat Dec 5 20:47:11 2026 +0700
+
+    Update halaman_galeri(2).html
+
+[33mcommit 3cc5f0946bb0460b747c785bbada80f996e6d5b8[m
+Author: Aditya Yogi Afrifinanta <ayayogideal1178@gmail.com>
+Date:   Sat Dec 5 20:17:29 2026 +0700
+
+    Create index.html
+
+[33mcommit 9f538db1d61045d993062d4a90e8e91d079e7d3d[m
+Author: Aditya Yogi Afrifinanta <ayayogideal1178@gmail.com>
+Date:   Sat Dec 5 19:50:19 2026 +0700
+
+    Update halaman_kompetisi.html
+
+[33mcommit 0e35961ebeffac7119adb4cda926487d8fc61e82[m
+Author: Aditya Yogi Afrifinanta <ayayogideal1178@gmail.com>
+Date:   Sat Dec 5 19:49:23 2026 +0700
+
+    Update index.html
+
+[33mcommit 65ff3a6bac9461f1c6fccb987cdc1d8b8576ba1a[m
+Author: Aditya Yogi Afrifinanta <ayayogideal1178@gmail.com>
+Date:   Sat Dec 5 19:40:14 2026 +0700
+
+    Update halaman_kompetisi.html
+
+[33mcommit 825c96b22e652f3b882756096954287d55c8e08a[m
+Author: Aditya Yogi Afrifinanta <ayayogideal1178@gmail.com>
+Date:   Sat Dec 5 19:38:39 2026 +0700
+
+    Update index.html
+
+[33mcommit a55c50529ece630d6f972b3d1b7b91a1a74dabd5[m
+Author: Aditya Yogi Afrifinanta <ayayogideal1178@gmail.com>
+Date:   Sat Dec 5 19:32:52 2026 +0700
+
+    Update index.html
