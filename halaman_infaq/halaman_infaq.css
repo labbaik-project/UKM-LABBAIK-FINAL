@@ -1,53 +1,47 @@
 /* ===== Design tokens ===== */
 :root {
-  --cream: #f9f3e1;
-  --navy: #131a2d;
-  --navy-deep: #0e1424;
-  --slate: #2d3a55;
-  --yellow: #ebcb27;
-  --mustard: #ebcb27;
-  --yellow-soft: #fbe784;
-  --ink: #1a2033;
+  --cream: #f8f3e3;        /* sebelumnya #f9f3e1 */
+  --mustard: #ebcb25;
+  --ink: #111827;          /* dipakai untuk gradasi kiri hero & footer */
+  --navy: #3d578d;         /* dipakai untuk gradasi kanan hero */
+  --navy-deep: #0d1117;
+  --green: #1b4332;
+  --slate: #1e293b;
+  --yellow: #ebcb25;
+  --yellow-soft: #faea7d;  /* warna judul hero di Struktur Organisasi */
   --muted: #64748b;
   --font-body: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
-  --font-display: "Fraunces", Georgia, "Times New Roman", serif;
+  --font-display: "Rakkas", serif;
 }
 
-html { scroll-behavior: smooth; }
-body {
-  font-family: var(--font-body);
-  background: var(--cream);
-  color: var(--ink);
-  margin: 0;
-  -webkit-font-smoothing: antialiased;
-}
-a { text-decoration: none; }
-:focus-visible { outline: 3px solid var(--yellow); outline-offset: 2px; }
-
-/* ===== Hero ===== */
+/* ===== Hero (disamakan dengan Struktur Organisasi) ===== */
 .hero {
-  background: linear-gradient(90deg, #121a2e 0%, #1a2540 30%, #2b4070 70%, #3d5a94 100%);
-  padding: 66px 0 70px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  min-height: 249px;
+  padding: 56px 24px 40px;
   text-align: center;
+  background: linear-gradient(90deg, var(--ink), var(--navy));
   color: #fff;
 }
 
 .hero h1 {
-  font-family: var(--font-display);
-  font-weight: 700;
-  font-size: 44px;
+  margin: 0;
+  font: 400 48px/1 var(--font-display);
   color: var(--yellow-soft);
-  margin: 0 0 24px;
-  letter-spacing: -.01em;
-  line-height: 1.2;
 }
 
 .hero p {
-  max-width: 550px;
-  margin: 0 auto;
-  font-size: 16px;
-  line-height: 1.15;
-}
+  margin: 0;
+  max-width: 560px;
+  font-size: 15px;
+  font-style: italic;
+  line-height: 1.5;
+  color: #fff;
+} 
 
 /* ===== Main ===== */
 .main { padding: 30px 0 30px; }
