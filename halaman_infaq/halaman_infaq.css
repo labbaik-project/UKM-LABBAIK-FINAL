@@ -22,7 +22,7 @@
   text-align: left;
   background: linear-gradient(90deg, var(--ink), var(--navy));
 }
-.hero h1 { font-weight: 700; line-height: 1.1; text-align: left; margin-bottom: 12px; margin: 0; font: 400 48px/1 "Rakkas", serif; color: var(--yellow-soft); }
+.hero h1 { font-weight: 700; line-height: 1.1; text-align: center; margin-bottom: 12px; margin: 0; font: 400 48px/1 "Rakkas", serif; color: var(--yellow-soft); }
 .hero p { max-width: none; margin-left: 0; margin-right: 0; font-size: 15px; font-style: italic; color: #fff; }
 
 
