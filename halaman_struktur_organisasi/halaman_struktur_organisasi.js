@@ -207,7 +207,7 @@ const DIVISIONS = [
     ],
   },
   {
-    id: "kewirausahaan",
+    id: "kwu",
     title: "Departemen Kewirausahaan",
     members: [
       { role: "Kepala Departemen Kewirausahaan", name: "Reyhan Respati", batch: "2024", major: "Teknologi Pakan Ternak", born: "-",
