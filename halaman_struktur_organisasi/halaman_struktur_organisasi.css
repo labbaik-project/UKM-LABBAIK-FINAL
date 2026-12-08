@@ -201,7 +201,7 @@ img { display: block; max-width: 100%; }
   overflow-wrap: anywhere;
 }
 .member__field--role .member__label { color: var(--green); }
-.member__field--role .chip { color: var(--green); background: #c9ddd3; }
+.member__field--role .chip { color: var(--green); background: #e5e7eb; }
 
 .member__motto {
   display: flex; flex-direction: column; gap: 2px;
