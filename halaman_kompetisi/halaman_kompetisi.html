@@ -4,7 +4,8 @@
     <meta charset="UTF-8">                                                  <!-- memakai UTF-8 agar huruf dan simbol (misal ©, ♥) tampil benar -->
     <meta name="viewport" content="width=device-width, initial-scale=1.0">  <!-- membuat halaman menyesuaikan lebar layar HP dan tablet (responsive) -->
     <meta name="description" content="Kompetisi UKM LABBAIK Politeknik Negeri Jember: informasi lomba, jadwal, dan pendaftaran.">  <!-- deskripsi singkat yang dibaca mesin pencari seperti Google -->
-    <title>Kompetisi - UKM LABBAIK</title>                                  <!-- tulisan yang tampil di tab browser -->
+    <title>Kompetisi - UKM LABBAIK</title>
+  <link rel="stylesheet" href="../navbar.css">                                  <!-- tulisan yang tampil di tab browser -->
 
     <!-- ============================================================
          PEMANGGILAN FONT (dari Google Fonts, butuh internet)
@@ -19,8 +20,7 @@
          kompetisi.css = semua gaya halaman ini.
          ============================================================ -->
     <link rel="stylesheet" href="kompetisi.css">                            <!-- menghubungkan halaman ini dengan file CSS (semua gaya halaman ada di sini) -->
-
-    <link rel="icon" href="../halaman_utama/images/logo-labbaik.png" type="image/png">       <!-- ikon kecil di tab browser, memakai logo UKM -->
+<link rel="icon" href="../halaman_utama/images/logo-labbaik.png" type="image/png">       <!-- ikon kecil di tab browser, memakai logo UKM -->
 </head>                                                                     <!-- akhir bagian kepala -->
 <body>                                                                      <!-- bagian isi: semua yang tampil di layar -->
 
@@ -30,33 +30,33 @@
          Header menempel di atas layar (sticky) saat halaman di-scroll.
          Untuk mengganti logo, ubah alamat gambar pada src.
          ============================================================ -->
-    <header class="site-header" id="top">                                   <!-- wadah header, id="top" menandai posisi paling atas halaman -->
-        <div class="header-inner">                                          <!-- pembungkus isi header agar logo dan menu sejajar -->
-            <a class="brand" href="index.html" aria-label="UKM LABBAIK - Halaman Utama">  <!-- link logo, jika diklik kembali ke Halaman Utama (index.html) -->
-                <img class="brand-logo" src="../halaman_utama/images/logo-labbaik.png" alt="Logo UKM LABBAIK">  <!-- gambar logo UKM, alt dibaca pembaca layar -->
-                <span class="brand-text">                                   <!-- pembungkus dua baris tulisan di samping logo -->
-                    <strong>UKM LABBAIK</strong>                            <!-- nama organisasi, ditebalkan -->
-                    <small>Unit Kegiatan Mahasiswa</small>                  <!-- keterangan kecil di bawah nama -->
-                </span>                                                     <!-- akhir pembungkus tulisan -->
-            </a>                                                            <!-- akhir link logo -->
-
-            <button class="nav-toggle" id="nav-toggle" type="button" aria-label="Buka menu" aria-expanded="false" aria-controls="main-nav">  <!-- tombol garis tiga (hamburger), hanya tampil di HP dan tablet -->
-                <span></span>                                               <!-- garis pertama tombol -->
-                <span></span>                                               <!-- garis kedua tombol -->
-                <span></span>                                               <!-- garis ketiga tombol -->
-            </button>                                                       <!-- akhir tombol menu -->
-
-            <nav class="main-nav" id="main-nav" aria-label="Navigasi utama">  <!-- wadah menu berbentuk kapsul -->
-                <!-- Halaman yang sedang dibuka diberi class "active" (tombol kuning). Di halaman ini yang aktif adalah Kompetisi. -->
-                <a class="nav-link" href="../halaman_utama/index.html">Halaman Utama</a>     <!-- menuju Halaman Utama (index.html) -->
-                <a class="nav-link" href="../halaman_struktur_organisasi/halaman_struktur_organisasi.html">Struktur Organisasi</a>  <!-- menuju file struktur-organisasi.html -->
-                <a class="nav-link" href="../halaman_infaq/halaman_infaq.html">Keuangan</a>       <!-- menuju file keuangan.html -->
-                <a class="nav-link active" href="halaman_kompetisi.html" aria-current="page">Kompetisi</a>  <!-- menu halaman ini, sedang aktif (tombol kuning) -->
-                <a class="nav-link" href="../halaman_galeri(2).html">Galeri</a>           <!-- menuju file galeri.html -->
-                <a class="nav-link" href="../halaman_aspirasi/halaman_aspirasi.html">Aspirasi</a>       <!-- menuju file aspirasi.html -->
-            </nav>                                                          <!-- akhir menu -->
-        </div>                                                              <!-- akhir pembungkus isi header -->
-    </header>                                                               <!-- akhir header -->
+    <header class="site-nav" id="top">
+  <div class="container-xl">
+    <a class="brand" href="../halaman_utama/index.html" aria-label="UKM LABBAIK - Halaman Utama">
+      <img src="../halaman_utama/images/logo-labbaik.png" alt="Logo UKM LABBAIK">
+      <span>
+        <span class="brand-title">UKM LABBAIK</span>
+        <span class="brand-sub">Unit Kegiatan Mahasiswa</span>
+      </span>
+    </a>
+    <button class="nav-toggle" id="navToggle" type="button" aria-label="Buka menu" aria-expanded="false" aria-controls="navMenu">
+      <span></span><span></span><span></span>
+    </button>
+    <div class="nav-menu" id="navMenu">
+      <nav class="nav" id="navPill" aria-label="Menu utama">
+        <span class="nav__bar" aria-hidden="true"></span>
+        <ul class="nav__list">
+          <li><a class="nav__link" href="../halaman_utama/index.html" data-home-link>Halaman Utama</a></li>
+          <li><a class="nav__link" href="../halaman_struktur_organisasi/halaman_struktur_organisasi.html">Struktur Organisasi</a></li>
+          <li><a class="nav__link" href="../halaman_infaq/halaman_infaq.html">Keuangan</a></li>
+          <li><a class="nav__link active" href="halaman_kompetisi.html" aria-current="page">Kompetisi</a></li>
+          <li><a class="nav__link" href="../halaman_galeri(2).html">Galeri</a></li>
+          <li><a class="nav__link" href="../halaman_aspirasi/halaman_aspirasi.html">Aspirasi</a></li>
+        </ul>
+      </nav>
+    </div>
+  </div>
+</header>
 
     <main>                                                                  <!-- isi utama halaman (di antara header dan footer) -->
 
@@ -380,7 +380,7 @@
 
             <!-- BAGIAN 8A: IDENTITAS DAN ALAMAT -->
             <div class="footer-kolom footer-identitas">                     <!-- kolom kiri: logo dan alamat -->
-                <a class="footer-brand" href="index.html">                  <!-- link logo footer menuju Halaman Utama (index.html) -->
+                <a class="footer-brand" href="../halaman_utama/index.html">                  <!-- link logo footer menuju Halaman Utama (index.html) -->
                     <img src="../halaman_utama/images/logo-labbaik.png" alt="Logo UKM LABBAIK">  <!-- logo kecil di footer -->
                     <span>                                                  <!-- pembungkus nama dan slogan -->
                         <strong>UKM LABBAIK</strong>                        <!-- nama organisasi -->
@@ -449,5 +449,6 @@
          kompetisi.js = menu HP, kembali ke atas, efek pindah halaman, filter, kalender, dan poster besar.
          ============================================================ -->
     <script src="kompetisi.js" defer></script>                              <!-- memanggil file JavaScript (semua program halaman ada di sini) -->
+    <script src="../navbar.js" defer></script>
 </body>                                                                     <!-- akhir bagian isi -->
 </html>                                                                     <!-- akhir dokumen HTML -->

@@ -4,15 +4,15 @@ const SITE = {
     name: "UKM Labbaik",
     tagline: "Unit Kegiatan Mahasiswa",
     slogan: "Berkarya · Berkarakter · Berdampak",
-    logo: "d:\\KAMPUS\\Worskshop Apps Design\\image\\Logo Labbaik.png",
+    logo: "../halaman_utama/images/logo-labbaik.png",
   },
 
   nav: [
     { label: "Halaman Utama", href: "../halaman_utama/index.html" },
-    { label: "Struktur Organisasi", href: "../halaman_struktur_organisasi/halaman_struktur_organisasi.html" },
+    { label: "Struktur Organisasi", href: "halaman_struktur_organisasi.html" },
     { label: "Keuangan", href: "../halaman_infaq/halaman_infaq.html" },
     { label: "Kompetisi", href: "../halaman_kompetisi/halaman_kompetisi.html" },
-    { label: "Galeri", href: "../galeri/halaman_galeri(1).html" },
+    { label: "Galeri", href: "../halaman_galeri(2).html" },
     { label: "Aspirasi", href: "../halaman_aspirasi/halaman_aspirasi.html" },
   ],
 
@@ -54,21 +54,31 @@ function Header(active) {
   const links = nav.map((item) => {
     const isActive = item.label === active;
     return h("li", {}, h("a", {
-      class: "nav__link" + (isActive ? " is-active" : ""),
+      class: "nav__link" + (isActive ? " active" : ""),
       href: item.href,
       "aria-current": isActive ? "page" : null,
     }, item.label));
   });
 
-  return h("header", { class: "site-header" },
-    h("a", { class: "brand", href: nav[0].href },
-      h("span", { class: "brand__mark" }, h("img", { src: org.logo, alt: "" })),
-      h("span", { class: "brand__text" },
-        h("span", { class: "brand__name" }, "UKM Labbaik"),
-        h("span", { class: "brand__tag" }, org.tagline))),
-    h("nav", { class: "nav", "aria-label": "Navigasi utama" },
-      h("span", { class: "nav__bar", "aria-hidden": "true" }),
-      h("ul", { class: "nav__list" }, links)));
+  return h("header", { class: "site-nav", id: "top" },
+    h("div", { class: "container-xl" },
+      h("a", { class: "brand", href: nav[0].href, "aria-label": "UKM LABBAIK - Halaman Utama" },
+        h("img", { src: org.logo, alt: "Logo UKM LABBAIK" }),
+        h("span", {},
+          h("span", { class: "brand-title" }, "UKM LABBAIK"),
+          h("span", { class: "brand-sub" }, org.tagline))),
+      h("button", {
+        class: "nav-toggle",
+        id: "navToggle",
+        type: "button",
+        "aria-label": "Buka menu",
+        "aria-expanded": "false",
+        "aria-controls": "navMenu",
+      }, h("span"), h("span"), h("span")),
+      h("div", { class: "nav-menu", id: "navMenu" },
+        h("nav", { class: "nav", id: "navPill", "aria-label": "Navigasi utama" },
+          h("span", { class: "nav__bar", "aria-hidden": "true" }),
+          h("ul", { class: "nav__list" }, links)))));
 }
 
 function Hero(title, subtitle) {
@@ -125,12 +135,14 @@ function Footer(active) {
 }
 
 function mountPage({ active, hero, content }) {
+  const header = Header(active);
   document.getElementById("app").replaceChildren(
-    Header(active),
+    header,
     Hero(hero.title, hero.subtitle),
     content,
     Footer(active),
   );
+
 }
 
 const PAGE = {
@@ -138,7 +150,7 @@ const PAGE = {
     title: "Struktur Organisasi",
     subtitle: "Kenali pengurus dan struktur organisasi UKM Labbaik periode aktif.",
   },
-  singleOpen: false,
+  singleOpen: false
 };
 const PHOTO_EXT = "jpg";
 const DIVISIONS = [
@@ -195,7 +207,7 @@ const DIVISIONS = [
     ],
   },
   {
-    id: "kewirausahaan",
+    id: "kwu",
     title: "Departemen Kewirausahaan",
     members: [
       { role: "Kepala Departemen Kewirausahaan", name: "Reyhan Respati", batch: "2024", major: "Teknologi Pakan Ternak", born: "-",

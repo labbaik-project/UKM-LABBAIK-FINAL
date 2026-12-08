@@ -4,7 +4,7 @@ const SITE = {
     name: "UKM Labbaik",
     tagline: "Unit Kegiatan Mahasiswa",
     slogan: "Berkarya · Berkarakter · Berdampak",
-    logo: "d:\\KAMPUS\\Worskshop Apps Design\\image\\Logo Labbaik.png",
+    logo: "../halaman_utama/images/logo-labbaik.png",
   },
 
   nav: [
@@ -12,21 +12,21 @@ const SITE = {
     { label: "Struktur Organisasi", href: "../halaman_struktur_organisasi/halaman_struktur_organisasi.html" },
     { label: "Keuangan", href: "../halaman_infaq/halaman_infaq.html" },
     { label: "Kompetisi", href: "../halaman_kompetisi/halaman_kompetisi.html" },
-    { label: "Galeri", href: "../galeri/halaman_galeri(1).html" },
-    { label: "Aspirasi", href: "../halaman_aspirasi/halaman_aspirasi.html" },
+    { label: "Galeri", href: "../halaman_galeri(2).html" },
+    { label: "Aspirasi", href: "halaman_aspirasi.html" },
   ],
 
   footer: {
     address: ["Jl. Mastrip PO BOX 164,", "Jember - Jawa Timur", "Indonesia"],
     socials: [
       { name: "Instagram", handle: "ukmlabbaik", href: "https://instagram.com/ukmlabbaik",
-        icon: "assets/icon-instagram.svg", rgb: "225, 48, 108" },
+        icon: "../halaman_struktur_organisasi/assets/icon-instagram.svg", rgb: "225, 48, 108" },
       { name: "WhatsApp", handle: "083835371950", href: "https://wa.me/6283835371950",
-        icon: "assets/icon-message-circle.svg", rgb: "37, 211, 102" },
+        icon: "../halaman_struktur_organisasi/assets/icon-message-circle.svg", rgb: "37, 211, 102" },
       { name: "YouTube", handle: "UKM LABBAIK Official", href: "#",
-        icon: "assets/icon-youtube.svg", rgb: "255, 0, 0" },
+        icon: "../halaman_struktur_organisasi/assets/icon-youtube.svg", rgb: "255, 0, 0" },
       { name: "Email", handle: "ukm.labaik@polije.ac.id", href: "mailto:ukm.labaik@polije.ac.id",
-        icon: "assets/icon-mail.svg", rgb: "59, 130, 246" },
+        icon: "../halaman_struktur_organisasi/assets/icon-mail.svg", rgb: "59, 130, 246" },
     ],
     credit: "Development by BaksoTech",
   },
@@ -54,21 +54,31 @@ function Header(active) {
   const links = nav.map((item) => {
     const isActive = item.label === active;
     return h("li", {}, h("a", {
-      class: "nav__link" + (isActive ? " is-active" : ""),
+      class: "nav__link" + (isActive ? " active" : ""),
       href: item.href,
       "aria-current": isActive ? "page" : null,
     }, item.label));
   });
 
-  return h("header", { class: "site-header" },
-    h("a", { class: "brand", href: nav[0].href },
-      h("span", { class: "brand__mark" }, h("img", { src: org.logo, alt: "" })),
-      h("span", { class: "brand__text" },
-        h("span", { class: "brand__name" }, "UKM Labbaik"),
-        h("span", { class: "brand__tag" }, org.tagline))),
-    h("nav", { class: "nav", "aria-label": "Navigasi utama" },
-      h("span", { class: "nav__bar", "aria-hidden": "true" }),
-      h("ul", { class: "nav__list" }, links)));
+  return h("header", { class: "site-nav", id: "top" },
+    h("div", { class: "container-xl" },
+      h("a", { class: "brand", href: nav[0].href, "aria-label": "UKM LABBAIK - Halaman Utama" },
+        h("img", { src: org.logo, alt: "Logo UKM LABBAIK" }),
+        h("span", {},
+          h("span", { class: "brand-title" }, "UKM LABBAIK"),
+          h("span", { class: "brand-sub" }, org.tagline))),
+      h("button", {
+        class: "nav-toggle",
+        id: "navToggle",
+        type: "button",
+        "aria-label": "Buka menu",
+        "aria-expanded": "false",
+        "aria-controls": "navMenu",
+      }, h("span"), h("span"), h("span")),
+      h("div", { class: "nav-menu", id: "navMenu" },
+        h("nav", { class: "nav", id: "navPill", "aria-label": "Navigasi utama" },
+          h("span", { class: "nav__bar", "aria-hidden": "true" }),
+          h("ul", { class: "nav__list" }, links)))));
 }
 
 function Hero(title, subtitle) {
@@ -110,7 +120,7 @@ function Footer(active) {
             h("div", { class: "footer__slogan" }, org.slogan))),
         h("div", { class: "footer__address" },
           h("div", { class: "footer__address-label" },
-            h("img", { src: "assets/icon-map-pin.svg", alt: "" }), "Alamat"),
+            h("img", { src: "../halaman_struktur_organisasi/assets/icon-map-pin.svg", alt: "" }), "Alamat"),
           address)),
       h("div", {},
         h("h2", { class: "footer__heading" }, "Navigasi"),
@@ -125,12 +135,14 @@ function Footer(active) {
 }
 
 function mountPage({ active, hero, content }) {
+  const header = Header(active);
   document.getElementById("app").replaceChildren(
-    Header(active),
+    header,
     Hero(hero.title, hero.subtitle),
     content,
     Footer(active),
   );
+
 }
 const PAGE = {
   hero: {
@@ -154,15 +166,7 @@ const PAGE = {
   popup: {
     text: "Terimakasih sudah memberikan pendapatmu",
     autoCloseMs: 3500,
-    icons: [
-      { src: "assets/popup/growth.svg",        l: 13.85, t: 14.01, w: 2.62, h: 7.0,   delay: 0 },
-      { src: "assets/popup/leadership.svg",    l: 44.85, t: 13.86, w: 2.78, h: 10.84, delay: 0.6 },
-      { src: "assets/popup/collaboration.svg", l: 70.99, t: 8.56,  w: 2.63, h: 5.34,  delay: 1.2 },
-      { src: "assets/popup/inclusion.svg",     l: 93.29, t: 31.13, w: 2.63, h: 6.12,  delay: 1.8 },
-      { src: "assets/popup/faith.svg",         l: 12.71, t: 50,    w: 3.01, h: 10.84, delay: 2.4 },
-      { src: "assets/popup/guidance.svg",      l: 68.9,  t: 81.93, w: 3.09, h: 10.35, delay: 3.0 },
-      { src: "assets/popup/message.svg",       l: 36.15, t: 78.6,  w: 2.63, h: 7.0,   delay: 3.6 },
-    ],
+    icons: [],
   },
   submitUrl: "",
 };
