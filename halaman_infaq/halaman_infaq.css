@@ -15,15 +15,38 @@
 }
 
 /* ===== Hero (disamakan dengan Struktur Organisasi) ===== */
+/* ===== Hero (disamakan dengan Struktur Organisasi) ===== */
 .hero {
-  display: flex; flex-direction: column; align-items: flex-start; gap: 12px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;      /* ubah dari flex-start ke center */
+  justify-content: center;
+  gap: 12px;
   min-height: 249px;
   padding: 56px 24px 40px;
   text-align: center;
   background: linear-gradient(90deg, var(--ink), var(--navy));
 }
-.hero h1 { font-weight: 700; line-height: 1.1; text-align: center; margin-bottom: 12px; margin: 0; font: 400 48px/1 "Rakkas", serif; color: var(--yellow-soft); }
-.hero p { max-width: none; margin-left: 0; margin-right: 0; font-size: 15px; font-style: italic; color: #fff; }
+
+.hero h1 {
+  font-family: "Rakkas", serif;
+  font-size: 48px;
+  font-weight: 700;
+  line-height: 1.1;
+  text-align: center;
+  margin: 0;
+  color: var(--yellow-soft);
+  -webkit-text-stroke: 0.6px var(--yellow-soft); /* menambah ketebalan visual pada font Rakkas */
+}
+
+.hero p {
+  max-width: none;
+  margin: 0;
+  font-size: 15px;
+  font-style: italic;
+  text-align: center;
+  color: #fff;
+}
 
 
 /* ===== Main ===== */
