@@ -46,7 +46,7 @@ img { display: block; max-width: 100%; }
 .footer__brand { display: flex; flex-direction: column; gap: 24px; }
 .footer__logo { display: flex; align-items: center; gap: 12px; }
 .footer__mark {
-  width: 40px; height: 40px;
+  width: 41px; height: 47px;
   display: grid; place-items: center; overflow: hidden;
   background: var(--green);
   border: 1px solid rgba(255, 255, 255, .13);
