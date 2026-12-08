@@ -22,7 +22,7 @@
   justify-content: flex-start; /* ubah dari center ke flex-start agar naik ke atas */
   gap: 12px;
   min-height: 249px;
-  padding: 40px 24px 40px;     /* kurangi padding atas dari 56px ke 40px (sesuaikan naik/turunnya di angka pertama ini) */
+  padding: 32px 24px 32px;     /* kurangi padding atas dari 56px ke 40px (sesuaikan naik/turunnya di angka pertama ini) */
   text-align: center;
   background: linear-gradient(90deg, var(--ink), var(--navy));
 }
