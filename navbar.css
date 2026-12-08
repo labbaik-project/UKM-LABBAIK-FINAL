@@ -140,6 +140,7 @@ a {
 }
 
 .site-nav .nav__link {
+  position: relative;
   display: block;
   padding: 0 14px;
   border: 1px solid transparent;
@@ -152,8 +153,10 @@ a {
   transition:
     opacity .15s ease,
     margin-top .28s cubic-bezier(.34, 1.56, .64, 1),
+    line-height .22s ease,
     background-color .22s ease,
-    color .22s ease;
+    color .22s ease,
+    border-color .22s ease;
 }
 
 .site-nav .nav__link:hover {
@@ -166,27 +169,35 @@ a {
   box-sizing: border-box;
   height: 30px;
   margin-top: -24px;
-  padding: 5px 14px 0;
+  padding: 0 14px;
+  line-height: 28px;
   border: 1px solid var(--ink);
-  border-radius: 25px 25px 50px 50px;
+  border-radius: 999px;
   background: var(--mustard);
   color: var(--ink);
   opacity: 1;
 }
 
-.site-nav .nav__link.is-active::before {
+.site-nav .nav__link::before {
   position: absolute;
   z-index: -1;
   top: 5px;
   right: -2px;
-  bottom: -4px;
+  bottom: -3px;
   left: -2px;
   box-sizing: border-box;
-  border-radius: 25px 25px 50px 50px;
+  border-radius: 0 0 12px 12px;
   background: transparent;
   box-shadow: 0 0 0 1px var(--cream), 0 0 0 2px var(--ink);
-  clip-path: inset(9px -5px -5px -5px);
+  clip-path: inset(9px -2px -3px -2px round 0 0 12px 12px);
   content: "";
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity .22s ease;
+}
+
+.site-nav .nav__link.is-active::before {
+  opacity: 1;
 }
 
 .site-nav .nav-toggle {
@@ -364,6 +375,7 @@ a {
 
   .site-nav,
   .site-nav .nav__link,
+  .site-nav .nav__link::before,
   .site-nav .nav-toggle span {
     animation: none !important;
     transition: none !important;
