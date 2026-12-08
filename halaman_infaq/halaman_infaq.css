@@ -22,8 +22,8 @@
   text-align: center;
   background: linear-gradient(90deg, var(--ink), var(--navy));
 }
-.hero h1 { margin: 0; font: 400 48px/1 "Rakkas", serif; color: var(--title); }
-.hero p { margin: 0; max-width: 560px; font-size: 15px; font-style: italic; color: #fff; }
+.hero h1 { font-weight: 700; margin-bottom: 12px; margin: 0; font: 400 48px/1 "Rakkas", serif; color: var(--title); }
+.hero p { max-width: none; margin-left: 0; margin-right: 0; font-size: 15px; font-style: italic; color: #fff; }
 
 @media (max-width: 767.98px) {
   .hero {
