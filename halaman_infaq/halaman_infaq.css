@@ -91,7 +91,7 @@
 .btn-sheet:hover { background: var(--slate); color: #fff; transform: translateY(-2px); }
 
 /* ===== Footer ===== */
-.footer { background: var(--navy); color: #fff; padding: 58px 0 60px; }
+.footer {background: var(--ink); color: #fff; padding: 58px 0 60px; }
 .footer-inner { display: grid; grid-template-columns: 411px 269px 1fr; max-width: 1144px; margin: 0 auto; }
 .f-brand { display: flex; align-items: center; gap: 10px; }
 .f-brand img { width: 41px; height: 47px; object-fit: contain; }
