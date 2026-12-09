@@ -152,8 +152,6 @@ const PAGE = {
   form: {
     title: "Ingin Menyampaikan?",
     subtitle: "Bagikan aspirasi, saran, atau pertanyaanmu untuk UKM Labbaik.",
-    categoryPlaceholder: "Pilih kategori",
-    categories: ["Acara", "Anggota UKM", "Fasilitas Masjid", "Kompetisi", "Lainnya"],
     messageLabel: "Apa yang kamu pikirkan?",
     messagePlaceholder: "Apa yang kamu pikirkan?...",
     helper: {
