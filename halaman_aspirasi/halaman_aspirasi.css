@@ -183,12 +183,8 @@ textarea.control { height: 160px; min-height: 120px; padding: 16px; resize: vert
 .select__opt.is-active,
 .select__opt[aria-selected="true"] { background: #f1f5f9; }
 
-/* ---------- Teks bantuan ---------- */
-.helper { display: flex; flex-direction: column; gap: 4px; font-size: 12px; line-height: normal; }
-.helper__label { margin: 0; font-weight: 500; color: #64748b; }
-.helper__text { margin: 0; color: #94a3b8; }
-
 .identity { display: flex; flex-direction: column; gap: 16px; }
+.identity__notice { margin: -8px 0 0; font-size: 12px; color: #64748b; }
 .radios { display: flex; flex-wrap: wrap; gap: 24px; }
 .radio { display: flex; align-items: center; gap: 12px; font-size: 16px; font-weight: 500; line-height: normal; color: #475569; cursor: pointer; }
 .radio:has(input:checked) { color: #000; }
@@ -216,7 +212,7 @@ textarea.control { height: 160px; min-height: 120px; padding: 16px; resize: vert
 .submit:hover { background: #1e293b; }
 .submit:focus-visible { outline: 2px solid #0f172a; outline-offset: 2px; }
 .submit:disabled { opacity: .6; cursor: wait; }
-.form__status { margin: -16px 0 0; font-size: 14px; text-align: center; color: #dc2626; }
+.form__status { margin: -16px 0 0; font-size: 14px; text-align: center; color: #64748b; }
 .form__status:empty { display: none; }
 
 .overlay {
@@ -231,7 +227,7 @@ textarea.control { height: 160px; min-height: 120px; padding: 16px; resize: vert
 
 .popup {
   position: relative;
-  width: 686px;
+  width: min(686px, 100%);
   aspect-ratio: 686 / 257;
   transform: scale(.96);
   transition: transform .25s;
@@ -242,21 +238,15 @@ textarea.control { height: 160px; min-height: 120px; padding: 16px; resize: vert
   position: absolute;
   left: 7.58%; top: 17.51%;
   width: 84.84%; height: 64.6%;
-  display: grid; place-items: center;
-  padding: 0 16px;
+  display: flex; flex-direction: column; align-items: center; justify-content: center;
+  gap: 10px;
+  padding: 16px;
   background: radial-gradient(ellipse 50% 175% at 50% 50%, #334f90 0, #21335d 50%, #182544 75%, #0f172a 100%);
   border-radius: 34px;
 }
 .popup__text { margin: 0; font-size: 16px; font-weight: 600; text-align: center; color: #fff; }
-
-.popup__icon {
-  position: absolute;
-  object-fit: contain;
-  animation: float 4s ease-in-out infinite;
-}
-@keyframes float { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-6px); } }
+.popup__detail { margin: 0; font-size: 12px; text-align: center; color: #e2e8f0; }
 
 @media (prefers-reduced-motion: reduce) {
-  .popup__icon { animation: none; }
   .popup, .overlay, .select__chevron { transition: none; }
 }
