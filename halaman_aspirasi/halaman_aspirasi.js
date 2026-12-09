@@ -154,19 +154,17 @@ const PAGE = {
     subtitle: "Bagikan aspirasi, saran, atau pertanyaanmu untuk UKM Labbaik.",
     messageLabel: "Apa yang kamu pikirkan?",
     messagePlaceholder: "Apa yang kamu pikirkan?...",
-    helper: {
-      label: "Pilihan kategori:",
-      text: "Fasilitas Masjid, Kompetisi, Anggota UKM, Kegiatan, Dll...",
-    },
+    categories: ["Fasilitas Masjid", "Kompetisi", "Anggota UKM", "Kegiatan", "Lainnya"],
+    categoryPlaceholder: "Pilih kategori",
     emailPlaceholder: "...@gmail.com",
     submitLabel: "Kirim Aspirasi",
   },
+  recipientEmail: "androleeaf7@gmail.com",
   popup: {
     text: "Terimakasih sudah memberikan pendapatmu",
+    detail: "Draf email sudah disiapkan. Tekan Kirim di aplikasi email untuk menyelesaikan pengiriman.",
     autoCloseMs: 3500,
-    icons: [],
   },
-  submitUrl: "",
 };
 
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
@@ -254,16 +252,24 @@ function Select({ id, options, placeholder, onChange }) {
   };
 }
 
+function sendAspirasi(data) {
+  const subject = `Aspirasi UKM Labbaik - ${data.category}`;
+  const body = [
+    `Kategori: ${data.category}`,
+    `Identitas: ${data.anonymous ? "Anonim" : data.email}`,
+    "",
+    data.message,
+  ].join("\n");
+  window.location.href = `mailto:${PAGE.recipientEmail}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+}
+
 function Popup() {
   const p = PAGE.popup;
-  const icons = p.icons.map((ic) => h("img", {
-    class: "popup__icon", src: ic.src, alt: "",
-    style: `left:${ic.l}%;top:${ic.t}%;width:${ic.w}%;height:${ic.h}%;animation-delay:${ic.delay}s`,
-  }));
   const overlay = h("div", { class: "overlay", role: "status", "aria-live": "polite", "aria-hidden": "true" },
     h("div", { class: "popup" },
-      h("div", { class: "popup__card" }, h("p", { class: "popup__text" }, p.text)),
-      icons));
+      h("div", { class: "popup__card" },
+        h("p", { class: "popup__text" }, p.text),
+        h("p", { class: "popup__detail" }, p.detail))));
 
   let timer;
   const close = () => {
@@ -285,20 +291,6 @@ function Popup() {
   };
 }
 
-async function sendAspirasi(data) {
-  if (!PAGE.submitUrl) {
-    console.info("Mode contoh (submitUrl kosong). Data yang akan dikirim:", data);
-    await new Promise((resolve) => setTimeout(resolve, 600));
-    return;
-  }
-  const res = await fetch(PAGE.submitUrl, {
-    method: "POST",
-    headers: { "Content-Type": "application/json" },
-    body: JSON.stringify(data),
-  });
-  if (!res.ok) throw new Error("HTTP " + res.status);
-}
-
 function AspirasiPage() {
   const f = PAGE.form;
   const popup = Popup();
@@ -315,10 +307,6 @@ function AspirasiPage() {
   const messageField = Field({ label: f.messageLabel, id: "pesan", control: message });
   message.addEventListener("input", () => messageField.setError(""));
 
-  const helper = h("div", { class: "helper" },
-    h("p", { class: "helper__label" }, f.helper.label),
-    h("p", { class: "helper__text" }, f.helper.text));
-
   const email = h("input", {
     class: "control", id: "email", type: "email", placeholder: f.emailPlaceholder, autocomplete: "email",
   });
@@ -331,13 +319,15 @@ function AspirasiPage() {
   const identity = h("div", { class: "identity", role: "radiogroup", "aria-labelledby": "identity-label" },
     h("span", { class: "label", id: "identity-label" }, "Identitas"),
     h("div", { class: "radios" }, radio("anonim", "Anonim", true), radio("identitas", "Dengan identitas", false)),
+    h("p", { class: "identity__notice" },
+      "Mode anonim tidak mencantumkan email di isi pesan. Aplikasi email mungkin tetap menampilkan alamat akun pengirim."),
     emailField.el);
 
   const submit = h("button", { class: "submit", type: "submit" }, f.submitLabel);
-  const status = h("p", { class: "form__status", role: "alert" });
+  const status = h("p", { class: "form__status", role: "status", "aria-live": "polite" });
 
   const form = h("form", { class: "form", novalidate: true },
-    h("div", { class: "fields" }, categoryField.el, messageField.el, helper),
+    h("div", { class: "fields" }, categoryField.el, messageField.el),
     identity, submit, status);
 
   const isAnonymous = () => form.elements.identity.value === "anonim";
@@ -349,14 +339,7 @@ function AspirasiPage() {
     if (!isAnonymous()) email.focus();
   });
 
-  function resetForm() {
-    form.reset();
-    select.reset();
-    [categoryField, messageField, emailField].forEach((x) => x.setError(""));
-    emailField.el.hidden = true;
-  }
-
-  form.addEventListener("submit", async (e) => {
+  form.addEventListener("submit", (e) => {
     e.preventDefault();
     status.textContent = "";
 
@@ -380,18 +363,9 @@ function AspirasiPage() {
     const firstInvalid = errors.category ? "kategori" : errors.message ? "pesan" : errors.email ? "email" : null;
     if (firstInvalid) { document.getElementById(firstInvalid).focus(); return; }
 
-    submit.disabled = true;
-    submit.textContent = "Mengirim...";
-    try {
-      await sendAspirasi({ ...data, submittedAt: new Date().toISOString() });
-      resetForm();
-      popup.open();
-    } catch (err) {
-      status.textContent = "Aspirasi belum terkirim. Coba lagi beberapa saat lagi.";
-    } finally {
-      submit.disabled = false;
-      submit.textContent = f.submitLabel;
-    }
+    sendAspirasi(data);
+    status.textContent = `Jika aplikasi email terbuka, periksa draf yang ditujukan ke ${PAGE.recipientEmail}, lalu tekan Kirim.`;
+    popup.open();
   });
 
   const card = h("div", { class: "form-card" },
@@ -404,7 +378,7 @@ function AspirasiPage() {
 function start() {
   const page = AspirasiPage();
   mountPage({ active: "Aspirasi", hero: PAGE.hero, content: page.content });
-  document.body.append(page.popup.el); // pop-up berada di luar #app agar menutupi seluruh layar
+  document.body.append(page.popup.el);
 }
 
 if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", start);
