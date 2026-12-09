@@ -46,7 +46,7 @@ img { display: block; max-width: 100%; }
 .footer__brand { display: flex; flex-direction: column; gap: 24px; }
 .footer__logo { display: flex; align-items: center; gap: 12px; }
 .footer__mark {
-  width: 40px; height: 40px;
+  width: 41px; height: 47px;
   display: grid; place-items: center; overflow: hidden;
   background: var(--green);
   border: 1px solid rgba(255, 255, 255, .13);
@@ -201,7 +201,7 @@ img { display: block; max-width: 100%; }
   overflow-wrap: anywhere;
 }
 .member__field--role .member__label { color: var(--green); }
-.member__field--role .chip { color: var(--green); background: #c9ddd3; }
+.member__field--role .chip { color: var(--green); background: #e5e7eb; }
 
 .member__motto {
   display: flex; flex-direction: column; gap: 2px;
